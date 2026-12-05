@@ -10,7 +10,7 @@ import type {Story} from './NewsVideo';
 const WIPE = 14;
 
 /** Loads public/<id>/media/manifest.json (written by the media fetch step); empty if missing. */
-const useManifest = (id: string) => {
+export const useManifest = (id: string) => {
   const [m, setM] = useState<Record<string, MediaItem> | null>(null);
   const [h] = useState(() => delayRender('media manifest'));
   useEffect(() => {

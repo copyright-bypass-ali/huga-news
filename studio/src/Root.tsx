@@ -1,5 +1,6 @@
 import React from 'react';
-import {Composition} from 'remotion';
+import {Composition, Still} from 'remotion';
+import {JensenThumb} from './Thumbnail';
 import {FPS, H, W} from './theme';
 import {NewsVideo, Story} from './NewsVideo';
 import {Timings, buildTimeline} from './timeline';
@@ -23,5 +24,6 @@ export const Root: React.FC = () => (
           fps={FPS} width={W} height={H} defaultProps={{story: story as Story, timings: t}} />
       );
     })}
+    <Still id="JensenThumb" component={JensenThumb} width={1280} height={720} />
   </>
 );
