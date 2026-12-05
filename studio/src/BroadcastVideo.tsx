@@ -85,7 +85,7 @@ export const BroadcastVideo: React.FC<{story: Story; timings: Timings; scenes: R
           const beat = story.beats[i] as any;
           return (
             <Sequence key={'h' + i} from={s.from} durationInFrames={s.dur} name={`bar ${i}`}>
-              <LowerBar headline={<Headline text={beat.scene === 'soundbite' ? `“${beat.quote}”` : beat.headline || story.title} /> as any} ticker={story.ticker} />
+              <LowerBar headline={<Headline text={beat.headline || (beat.scene === 'soundbite' ? `“${beat.quote}”` : story.title)} /> as any} ticker={story.ticker} />
             </Sequence>
           );
         })}

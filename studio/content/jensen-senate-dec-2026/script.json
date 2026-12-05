@@ -139,9 +139,10 @@
    "scene": "soundbite",
    "source": "senate",
    "clip": "sb_d",
-   "speaker": "HUANG ANSWERS SEN. MARK WARNER (D-VA)",
-   "quote": "The president never acknowledged that.",
-   "text": ""
+   "speaker": "SEN. MARK WARNER (D-VA) · HUANG ANSWERS",
+   "quote": "I did not, sir.",
+   "text": "",
+   "headline": "WARNER ON TRUMP FAMILY AS NVIDIA INVESTORS — HUANG: “I DID NOT, SIR.”"
   },
   {
    "scene": "network",
@@ -190,7 +191,7 @@
    "source": "senate",
    "clip": "sb_e",
    "speaker": "SEN. JOHN KENNEDY (R-LA)",
-   "quote": "…buying billions of dollars worth of Nvidia chips… whose main customers were Chinese military companies",
+   "quote": "…who's buying billions of dollars worth of Nvidia chips and technology.",
    "text": "",
    "tag": "SENATOR'S ALLEGATION"
   },
