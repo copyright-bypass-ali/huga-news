@@ -1,9 +1,9 @@
 """Generate narration for a story, one WAV per beat, plus word timings.
 
 Usage:
-  python scripts/tts.py content/<id>/script.json [--provider auto|replicavox|cartesia|deepgram|fish|openai|google|kokoro] [--voice ID]
+  python scripts/tts.py content/<id>/script.json [--provider auto|replicavox|cartesia|deepgram|pyai|fish|openai|google|kokoro] [--voice ID]
 
-auto (default) tries providers in TTS_ORDER (default replicavox,cartesia,deepgram,fish,openai,google,kokoro),
+auto (default) tries providers in TTS_ORDER (default replicavox,cartesia,deepgram,pyai,fish,openai,google,kokoro),
 skipping any without a key, and uses the first that voices every beat. Per-provider voices:
 REPLICAVOX_VOICE, CARTESIA_VOICE (name or id), FISH_VOICE, OPENAI_VOICE, GOOGLE_VOICE, KOKORO_VOICE.
 
@@ -220,16 +220,33 @@ def deepgram_beats(beats, outdir, voice):
     return res
 
 
+def pyai_beats(beats, outdir, voice):
+    """PyAI Speak (OpenAI-style /v1/audio/speech). Needs PYAI_API_KEY (use a live key, not a test key)."""
+    key = os.environ.get("PYAI_API_KEY")
+    if not key:
+        sys.exit("PYAI_API_KEY is not set")
+    res = []
+    for i, b in enumerate(beats):
+        audio = _http("https://api.pyai.com/v1/audio/speech", key, body={
+            "model": os.environ.get("PYAI_MODEL", "pyai-speak"), "input": b["text"],
+            "voice": voice or "stock_dorit_en_us", "response_format": "wav", "stream": False})
+        p = outdir / f"beat_{i}.wav"
+        p.write_bytes(audio)
+        res.append((p, None))
+    return res
+
+
 PROVIDERS = {
     "replicavox": (lambda bt, o, v: replicavox_beats(bt, o, v), "REPLICAVOX_API_KEY", None),
     "cartesia": (lambda bt, o, v: cartesia_beats(bt, o, v), "CARTESIA_API_KEY", None),
     "deepgram": (lambda bt, o, v: deepgram_beats(bt, o, v), "DEEPGRAM_API_KEY", "aura-2-orpheus-en"),
+    "pyai": (lambda bt, o, v: pyai_beats(bt, o, v), "PYAI_API_KEY", "stock_dorit_en_us"),
     "fish": (lambda bt, o, v: fish_beats(bt, o, v), "FISH_API_KEY", None),
     "openai": (lambda bt, o, v: openai_beats(bt, o, v), "OPENAI_API_KEY", "ash"),
     "google": (lambda bt, o, v: google_beats(bt, o, v), "GOOGLE_TTS_API_KEY", None),
     "kokoro": (lambda bt, o, v: kokoro_beats(bt, o, v), None, "am_michael"),
 }
-DEFAULT_ORDER = "replicavox,cartesia,deepgram,fish,openai,google,kokoro"
+DEFAULT_ORDER = "replicavox,cartesia,deepgram,pyai,fish,openai,google,kokoro"
 
 
 def normalise(res, beats):
