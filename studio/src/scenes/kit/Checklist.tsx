@@ -5,6 +5,7 @@ import {cueFrame, ease, pop} from '../../lib/motion';
 import {PaperBackdrop, PaperPiece} from '../../lib/paper';
 import {Camera, Layer} from '../../brand/Brand';
 import {Kicker, SceneProps} from '../common';
+import {Logo} from '../../lib/media';
 
 /** Promise list: each line is pinned and ticked as it is spoken. */
 export const Checklist: React.FC<SceneProps> = ({dur, words, props}) => {
@@ -18,6 +19,7 @@ export const Checklist: React.FC<SceneProps> = ({dur, words, props}) => {
       <Layer depth={0.6} dur={dur}>
         <PaperPiece seed="pad" color={C.paper} style={{left: 300, top: 260, width: 1320, height: 560, transform: `scale(${pop(f, 0, 30, 14)}) rotate(-1deg)`}} jag={0.6} shadow={1.4}>
           <div style={{position: 'absolute', left: 110, top: 0, bottom: 0, width: 4, background: 'rgba(215,38,46,.45)'}} />
+          <div style={{position: 'absolute', right: 40, top: 24}}><Logo k="nvidia_logo" h={64} pad={6} /></div>
           <div style={{position: 'absolute', left: 150, top: 34, fontFamily: F.type, fontSize: 34, color: C.red, letterSpacing: 3, opacity: ease(f, 6, 16, 0, 1)}}>{props.title || 'PROMISED TO SENATORS:'}</div>
           {items.map((it, i) => {
             const t = ts[i];

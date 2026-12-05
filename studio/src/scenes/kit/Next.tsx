@@ -6,6 +6,7 @@ import {PaperBackdrop, PaperPiece} from '../../lib/paper';
 import {Camera, Layer} from '../../brand/Brand';
 import {Kicker, SceneProps} from '../common';
 import {Capitol} from './art';
+import {Portrait} from '../../lib/media';
 
 type Card = {cue: string; date: string; title: string; sub: string};
 
@@ -51,9 +52,12 @@ export const Next: React.FC<SceneProps> = ({dur, words, props}) => {
         </div>
         {q && f >= tQ - 6 && (
           <PaperPiece seed="sq" color={C.white} style={{left: 330, top: 330, width: 1260, transform: `scale(${pop(f, tQ - 6)}) rotate(-1.5deg)`}} jag={0.7} shadow={1.6}>
-            <div style={{padding: '40px 60px', textAlign: 'center'}}>
-              <div style={{fontFamily: F.head, fontSize: 120, color: C.navy, lineHeight: 1}}>“{q.text}”</div>
-              <div style={{fontFamily: F.body, fontWeight: 800, fontSize: 32, color: C.red, marginTop: 18}}>— {q.by}</div>
+            <div style={{padding: '40px 50px', display: 'flex', alignItems: 'center', gap: 36}}>
+              <Portrait k="chuck_schumer" size={220} ring={C.navy} />
+              <div>
+                <div style={{fontFamily: F.head, fontSize: 110, color: C.navy, lineHeight: 1}}>“{q.text}”</div>
+                <div style={{fontFamily: F.body, fontWeight: 800, fontSize: 32, color: C.red, marginTop: 18}}>— {q.by}</div>
+              </div>
             </div>
           </PaperPiece>
         )}

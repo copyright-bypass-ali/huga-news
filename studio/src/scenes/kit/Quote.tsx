@@ -6,6 +6,7 @@ import {cueFrame, ease, phraseIndex, pop} from '../../lib/motion';
 import {PaperBackdrop, PaperPiece} from '../../lib/paper';
 import {Camera, Layer} from '../../brand/Brand';
 import {Kicker, SceneProps} from '../common';
+import {Portrait} from '../../lib/media';
 
 /** Pull-quote: the quoted words appear on the paper exactly as the narrator speaks them. */
 export const Quote: React.FC<SceneProps> = ({dur, words, props}) => {
@@ -25,10 +26,13 @@ export const Quote: React.FC<SceneProps> = ({dur, words, props}) => {
       {introOut > 0 && (
         <Layer depth={0.6} dur={dur}>
           <div style={{opacity: introOut, transform: `scale(${0.9 + introOut * 0.1})`, position: 'absolute', inset: 0}}>
-            <PaperPiece seed={'spk' + props.kicker} color={C.navy} style={{left: 560, top: 300, width: 800, transform: `scale(${pop(f, 2)}) rotate(-1.5deg)`}} jag={0.8} shadow={1.3}>
-              <div style={{padding: '30px 40px', textAlign: 'center'}}>
-                <div style={{fontFamily: F.head, fontSize: 100, color: C.white, lineHeight: 1}}>{props.speaker}</div>
-                <div style={{fontFamily: F.body, fontWeight: 700, fontSize: 32, color: C.gold, marginTop: 10}}>{props.role}</div>
+            <PaperPiece seed={'spk' + props.kicker} color={C.navy} style={{left: 460, top: 290, width: 1000, transform: `scale(${pop(f, 2)}) rotate(-1.5deg)`}} jag={0.8} shadow={1.3}>
+              <div style={{padding: '30px 40px', display: 'flex', alignItems: 'center', gap: 30}}>
+                <Portrait k={props.photo || 'jensen_huang'} size={190} />
+                <div>
+                  <div style={{fontFamily: F.head, fontSize: 96, color: C.white, lineHeight: 1}}>{props.speaker}</div>
+                  <div style={{fontFamily: F.body, fontWeight: 700, fontSize: 32, color: C.gold, marginTop: 10}}>{props.role}</div>
+                </div>
               </div>
             </PaperPiece>
             {notes.map((n, i) => {
@@ -60,8 +64,8 @@ export const Quote: React.FC<SceneProps> = ({dur, words, props}) => {
                 );
               })}
             </div>
-            <div style={{position: 'absolute', left: 150, bottom: 46, display: 'flex', alignItems: 'center', gap: 18, opacity: ease(f, qStart, qStart + 12, 0, 1)}}>
-              <div style={{width: 70, height: 6, background: C.red}} />
+            <div style={{position: 'absolute', left: 150, bottom: 40, display: 'flex', alignItems: 'center', gap: 18, opacity: ease(f, qStart, qStart + 12, 0, 1)}}>
+              <Portrait k={props.photo || 'jensen_huang'} size={84} ring={C.red} />
               <div style={{fontFamily: F.head, fontSize: 40, color: C.navy, letterSpacing: 2}}>{props.speaker}</div>
               <div style={{fontFamily: F.body, fontWeight: 600, fontSize: 28, color: C.ink}}>· {props.role}</div>
             </div>

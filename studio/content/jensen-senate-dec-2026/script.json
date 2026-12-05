@@ -266,7 +266,8 @@
       "tag": "R-SC · Committee Chair",
       "color": "red",
       "quote": "Profit will never come before patriotism.",
-      "quoteCue": "profit"
+      "quoteCue": "profit",
+      "photo": "tim_scott"
      },
      {
       "cue": "elizabeth",
@@ -277,7 +278,8 @@
       "moneyCue": "twenty",
       "moneyLabel": "Nvidia donation to Trump's White House ballroom",
       "noteCue": "shortly",
-      "note": "…shortly before some chip sales to China were approved"
+      "note": "…shortly before some chip sales to China were approved",
+      "photo": "elizabeth_warren"
      }
     ]
    },

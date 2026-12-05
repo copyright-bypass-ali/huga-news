@@ -3,6 +3,7 @@ import {useCurrentFrame} from 'remotion';
 import {C, F} from '../../theme';
 import {pop} from '../../lib/motion';
 import {PaperPiece} from '../../lib/paper';
+import {Portrait} from '../../lib/media';
 
 /** Papercut U.S. Capitol (wings, columns, drum, dome, statue). `tint` recolours the dome. */
 export const Capitol: React.FC<{w?: number; tint?: string; stroke?: string}> = ({w = 760, tint = C.paper, stroke = C.navy}) => (
@@ -52,15 +53,16 @@ export const Chip: React.FC<{size?: number; label?: string}> = ({size = 120, lab
 );
 
 /** Paper person silhouette with a name card underneath. */
-export const NameFigure: React.FC<{name: string; role?: string; color: string; at: number; size?: number; card?: string}> = ({name, role, color, at, size = 150, card = C.paper}) => {
+export const NameFigure: React.FC<{name: string; role?: string; color: string; at: number; size?: number; card?: string; photo?: string}> = ({name, role, color, at, size = 150, card = C.paper, photo}) => {
   const f = useCurrentFrame();
   const s = pop(f, at);
   return (
     <div style={{display: 'flex', flexDirection: 'column', alignItems: 'center', transform: `scale(${s})`, transformOrigin: '50% 100%'}}>
-      <svg width={size} height={size * 1.15} viewBox="0 0 100 115" style={{filter: 'drop-shadow(4px 8px 5px rgba(0,0,0,.4))'}}>
-        <circle cx="50" cy="30" r="22" fill={color} />
-        <path d="M6 115 C6 76 24 58 50 58 C76 58 94 76 94 115 Z" fill={color} />
-      </svg>
+      <Portrait k={photo || ''} size={size * 1.1} fallback={
+        <svg width={size} height={size * 1.15} viewBox="0 0 100 115" style={{filter: 'drop-shadow(4px 8px 5px rgba(0,0,0,.4))'}}>
+          <circle cx="50" cy="30" r="22" fill={color} />
+          <path d="M6 115 C6 76 24 58 50 58 C76 58 94 76 94 115 Z" fill={color} />
+        </svg>} />
       <PaperPiece seed={'nf' + name} color={card} style={{position: 'relative', marginTop: -8}} jag={1.2}>
         <div style={{padding: '8px 22px 6px', textAlign: 'center', whiteSpace: 'nowrap'}}>
           <div style={{fontFamily: F.head, fontSize: 40, color: C.navy, letterSpacing: 1}}>{name}</div>

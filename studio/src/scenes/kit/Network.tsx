@@ -85,7 +85,7 @@ export const Network: React.FC<SceneProps> = ({dur, words, props}) => {
             </svg>
             <div style={{position: 'absolute', left: 760, top: 545, opacity: link, fontFamily: F.head, fontSize: 36, color: C.white, letterSpacing: 2}}>PAST RELATIONSHIP</div>
             <div style={{position: 'absolute', left: 1240, top: 470}}>
-              <NameFigure name="JENSEN HUANG" role="CEO, Nvidia" color={C.white} at={tLink - 2} size={130} />
+              <NameFigure name="JENSEN HUANG" role="CEO, Nvidia" color={C.white} at={tLink - 2} size={130} photo="jensen_huang" />
             </div>
           </>
         )}

@@ -6,6 +6,7 @@ import {PaperBackdrop, PaperPiece} from '../../lib/paper';
 import {Camera, Layer} from '../../brand/Brand';
 import {Kicker, SceneProps, Stamp} from '../common';
 import {Capitol} from './art';
+import {Logo, Portrait} from '../../lib/media';
 
 /** Opening: Capitol footage in a torn paper print, a nameplate on the name, an hours clock on the number. */
 export const Hearing: React.FC<SceneProps> = ({dur, words, props}) => {
@@ -37,13 +38,19 @@ export const Hearing: React.FC<SceneProps> = ({dur, words, props}) => {
       </Layer>
       <Layer depth={0.9} dur={dur}>
         {f >= tName - 3 && (
-          <div style={{position: 'absolute', left: 1150, top: 300, transform: `translateX(${(1 - plateIn) * 500}px) rotate(2deg)`}}>
-            <PaperPiece seed="plate" color={C.paper} style={{position: 'relative', width: 640}} jag={0.8} shadow={1.4}>
-              <div style={{padding: '28px 36px 22px'}}>
+          <div style={{position: 'absolute', left: 1110, top: 290, transform: `translateX(${(1 - plateIn) * 500}px) rotate(2deg)`}}>
+            <PaperPiece seed="plate" color={C.paper} style={{position: 'relative', width: 700}} jag={0.8} shadow={1.4}>
+              <div style={{padding: '28px 36px 22px', display: 'flex', gap: 26, alignItems: 'center'}}>
+                <Portrait k="jensen_huang" size={170} />
+                <div>
                 <div style={{fontFamily: F.type, fontSize: 24, color: C.red, letterSpacing: 4}}>TESTIFYING</div>
-                <div style={{fontFamily: F.head, fontSize: 92, lineHeight: 1, color: C.navy, marginTop: 6}}>{props.name}</div>
+                <div style={{fontFamily: F.head, fontSize: 74, lineHeight: 1, color: C.navy, marginTop: 6, whiteSpace: 'nowrap'}}>{props.name}</div>
                 <div style={{height: 6, width: ease(f, tName + 6, tName + 22, 0, 100) + '%', background: C.red, margin: '12px 0'}} />
-                <div style={{fontFamily: F.body, fontWeight: 800, fontSize: 36, color: C.ink}}>{props.role}</div>
+                <div style={{display: 'flex', alignItems: 'center', gap: 16}}>
+                  <div style={{fontFamily: F.body, fontWeight: 800, fontSize: 36, color: C.ink}}>{props.role}</div>
+                  <Logo k="nvidia_logo" h={52} pad={8} />
+                </div>
+                </div>
               </div>
             </PaperPiece>
           </div>

@@ -5,8 +5,9 @@ import {count, cueFrame, ease, phraseIndex, pop} from '../../lib/motion';
 import {PaperBackdrop, PaperPiece} from '../../lib/paper';
 import {Camera, Layer} from '../../brand/Brand';
 import {Kicker, SceneProps} from '../common';
+import {Portrait} from '../../lib/media';
 
-type Panel = {cue: string; name: string; tag: string; color: 'red' | 'navy'; quote?: string; money?: number; moneyCue?: string; moneyLabel?: string; noteCue?: string; note?: string};
+type Panel = {photo?: string; cue: string; name: string; tag: string; color: 'red' | 'navy'; quote?: string; money?: number; moneyCue?: string; moneyLabel?: string; noteCue?: string; note?: string};
 
 const Body: React.FC<{p: Panel; words: SceneProps['words']; at: number}> = ({p, words, at}) => {
   const f = useCurrentFrame();
@@ -66,7 +67,7 @@ export const Senators: React.FC<SceneProps> = ({dur, words, props}) => {
                 <div style={{height: 16, background: col}} />
                 <div style={{padding: '24px 40px 30px'}}>
                   <div style={{display: 'flex', alignItems: 'center', gap: 22}}>
-                    <svg width="90" height="100" viewBox="0 0 100 112"><circle cx="50" cy="30" r="22" fill={col} /><path d="M6 112 C6 74 24 58 50 58 C76 58 94 74 94 112 Z" fill={col} /></svg>
+                    <Portrait k={p.photo || ''} size={120} ring={col} fallback={<svg width="90" height="100" viewBox="0 0 100 112"><circle cx="50" cy="30" r="22" fill={col} /><path d="M6 112 C6 74 24 58 50 58 C76 58 94 74 94 112 Z" fill={col} /></svg>} />
                     <div>
                       <div style={{fontFamily: F.head, fontSize: 66, color: C.navy, lineHeight: 1}}>{p.name}</div>
                       <div style={{fontFamily: F.body, fontWeight: 800, fontSize: 28, color: col, marginTop: 6}}>{p.tag}</div>

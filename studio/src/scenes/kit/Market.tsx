@@ -5,6 +5,7 @@ import {count, cueFrame, ease, pop} from '../../lib/motion';
 import {PaperBackdrop, PaperPiece} from '../../lib/paper';
 import {Camera, Layer} from '../../brand/Brand';
 import {Kicker, SceneProps} from '../common';
+import {Logo} from '../../lib/media';
 
 // illustrative shape only: rise to a peak, then a slide (labelled as an illustration on screen)
 const PTS = [[0, 330], [90, 300], [180, 250], [270, 210], [360, 130], [430, 60], [500, 40], [570, 90], [640, 120], [710, 170], [780, 160], [850, 210], [920, 235]];
@@ -25,7 +26,10 @@ export const Market: React.FC<SceneProps> = ({dur, words, props}) => {
       <Kicker text={props.kicker} color={C.navy} />
       <Layer depth={0.45} dur={dur}>
         <PaperPiece seed="chart" color={C.white} style={{left: 130, top: 250, width: 1100, height: 560, transform: `scale(${pop(f, 0, 30, 14)}) rotate(-1deg)`}} jag={0.6} shadow={1.2}>
-          <div style={{position: 'absolute', left: 40, top: 24, fontFamily: F.head, fontSize: 44, color: C.navy, letterSpacing: 2}}>NVIDIA (NVDA) · 2026</div>
+          <div style={{position: 'absolute', left: 40, top: 20, display: 'flex', alignItems: 'center', gap: 18}}>
+            <Logo k="nvidia_logo" h={60} pad={6} />
+            <div style={{fontFamily: F.head, fontSize: 44, color: C.navy, letterSpacing: 2}}>NVDA · 2026</div>
+          </div>
           <div style={{position: 'absolute', right: 40, top: 34, fontFamily: F.type, fontSize: 20, color: C.ink, opacity: 0.6}}>illustration</div>
           <svg style={{position: 'absolute', left: 70, top: 110}} width="960" height="400" viewBox="0 0 960 400">
             {[80, 160, 240, 320].map((y) => <line key={y} x1="0" x2="940" y1={y} y2={y} stroke="#E3E0D8" strokeWidth="2" />)}
