@@ -1,0 +1,768 @@
+{
+ "provider": "kokoro",
+ "beats": [
+  {
+   "audio": "jobs-nov-2026/beat_0.wav",
+   "duration": 6.869,
+   "words": [
+    {
+     "word": "Economists",
+     "start": 0.05,
+     "end": 0.695
+    },
+    {
+     "word": "expected",
+     "start": 0.695,
+     "end": 1.233
+    },
+    {
+     "word": "ninety",
+     "start": 1.233,
+     "end": 1.663
+    },
+    {
+     "word": "thousand",
+     "start": 1.663,
+     "end": 2.2
+    },
+    {
+     "word": "new",
+     "start": 2.2,
+     "end": 2.469
+    },
+    {
+     "word": "jobs",
+     "start": 2.469,
+     "end": 2.791
+    },
+    {
+     "word": "in",
+     "start": 2.791,
+     "end": 3.007
+    },
+    {
+     "word": "November.",
+     "start": 3.007,
+     "end": 3.92
+    },
+    {
+     "word": "Instead,",
+     "start": 3.92,
+     "end": 4.78
+    },
+    {
+     "word": "America",
+     "start": 4.78,
+     "end": 5.264
+    },
+    {
+     "word": "lost",
+     "start": 5.264,
+     "end": 5.587
+    },
+    {
+     "word": "six",
+     "start": 5.587,
+     "end": 5.856
+    },
+    {
+     "word": "thousand.",
+     "start": 5.856,
+     "end": 6.769
+    }
+   ]
+  },
+  {
+   "audio": "jobs-nov-2026/beat_1.wav",
+   "duration": 10.411,
+   "words": [
+    {
+     "word": "That's",
+     "start": 0.05,
+     "end": 0.456
+    },
+    {
+     "word": "from",
+     "start": 0.456,
+     "end": 0.761
+    },
+    {
+     "word": "the",
+     "start": 0.761,
+     "end": 1.015
+    },
+    {
+     "word": "Labor",
+     "start": 1.015,
+     "end": 1.371
+    },
+    {
+     "word": "Department's",
+     "start": 1.371,
+     "end": 2.082
+    },
+    {
+     "word": "report",
+     "start": 2.082,
+     "end": 2.488
+    },
+    {
+     "word": "on",
+     "start": 2.488,
+     "end": 2.691
+    },
+    {
+     "word": "Friday.",
+     "start": 2.691,
+     "end": 3.453
+    },
+    {
+     "word": "And",
+     "start": 3.453,
+     "end": 3.707
+    },
+    {
+     "word": "October",
+     "start": 3.707,
+     "end": 4.164
+    },
+    {
+     "word": "was",
+     "start": 4.164,
+     "end": 4.418
+    },
+    {
+     "word": "revised",
+     "start": 4.418,
+     "end": 4.876
+    },
+    {
+     "word": "down",
+     "start": 4.876,
+     "end": 5.18
+    },
+    {
+     "word": "too,",
+     "start": 5.18,
+     "end": 5.79
+    },
+    {
+     "word": "from",
+     "start": 5.79,
+     "end": 6.095
+    },
+    {
+     "word": "one",
+     "start": 6.095,
+     "end": 6.349
+    },
+    {
+     "word": "hundred",
+     "start": 6.349,
+     "end": 6.806
+    },
+    {
+     "word": "sixty-five",
+     "start": 6.806,
+     "end": 7.415
+    },
+    {
+     "word": "thousand",
+     "start": 7.415,
+     "end": 7.923
+    },
+    {
+     "word": "to",
+     "start": 7.923,
+     "end": 8.126
+    },
+    {
+     "word": "one",
+     "start": 8.126,
+     "end": 8.38
+    },
+    {
+     "word": "hundred",
+     "start": 8.38,
+     "end": 8.838
+    },
+    {
+     "word": "forty-four",
+     "start": 8.838,
+     "end": 9.447
+    },
+    {
+     "word": "thousand.",
+     "start": 9.447,
+     "end": 10.311
+    }
+   ]
+  },
+  {
+   "audio": "jobs-nov-2026/beat_2.wav",
+   "duration": 4.715,
+   "words": [
+    {
+     "word": "But",
+     "start": 0.05,
+     "end": 0.265
+    },
+    {
+     "word": "here's",
+     "start": 0.265,
+     "end": 0.61
+    },
+    {
+     "word": "the",
+     "start": 0.61,
+     "end": 0.825
+    },
+    {
+     "word": "twist.",
+     "start": 0.825,
+     "end": 1.428
+    },
+    {
+     "word": "The",
+     "start": 1.428,
+     "end": 1.643
+    },
+    {
+     "word": "unemployment",
+     "start": 1.643,
+     "end": 2.246
+    },
+    {
+     "word": "rate",
+     "start": 2.246,
+     "end": 2.505
+    },
+    {
+     "word": "actually",
+     "start": 2.505,
+     "end": 2.935
+    },
+    {
+     "word": "fell,",
+     "start": 2.935,
+     "end": 3.495
+    },
+    {
+     "word": "to",
+     "start": 3.495,
+     "end": 3.667
+    },
+    {
+     "word": "four",
+     "start": 3.667,
+     "end": 3.926
+    },
+    {
+     "word": "percent.",
+     "start": 3.926,
+     "end": 4.615
+    }
+   ]
+  },
+  {
+   "audio": "jobs-nov-2026/beat_3.wav",
+   "duration": 11.712,
+   "words": [
+    {
+     "word": "Why?",
+     "start": 0.05,
+     "end": 0.698
+    },
+    {
+     "word": "The",
+     "start": 0.698,
+     "end": 0.968
+    },
+    {
+     "word": "workforce",
+     "start": 0.968,
+     "end": 1.563
+    },
+    {
+     "word": "is",
+     "start": 1.563,
+     "end": 1.779
+    },
+    {
+     "word": "shrinking.",
+     "start": 1.779,
+     "end": 2.751
+    },
+    {
+     "word": "Retirements",
+     "start": 2.751,
+     "end": 3.454
+    },
+    {
+     "word": "and",
+     "start": 3.454,
+     "end": 3.724
+    },
+    {
+     "word": "tougher",
+     "start": 3.724,
+     "end": 4.21
+    },
+    {
+     "word": "immigration",
+     "start": 4.21,
+     "end": 4.913
+    },
+    {
+     "word": "enforcement",
+     "start": 4.913,
+     "end": 5.615
+    },
+    {
+     "word": "mean",
+     "start": 5.615,
+     "end": 5.939
+    },
+    {
+     "word": "the",
+     "start": 5.939,
+     "end": 6.209
+    },
+    {
+     "word": "economy",
+     "start": 6.209,
+     "end": 6.695
+    },
+    {
+     "word": "may",
+     "start": 6.695,
+     "end": 6.966
+    },
+    {
+     "word": "now",
+     "start": 6.966,
+     "end": 7.236
+    },
+    {
+     "word": "need",
+     "start": 7.236,
+     "end": 7.56
+    },
+    {
+     "word": "just",
+     "start": 7.56,
+     "end": 7.884
+    },
+    {
+     "word": "zero",
+     "start": 7.884,
+     "end": 8.208
+    },
+    {
+     "word": "to",
+     "start": 8.208,
+     "end": 8.424
+    },
+    {
+     "word": "forty",
+     "start": 8.424,
+     "end": 8.803
+    },
+    {
+     "word": "thousand",
+     "start": 8.803,
+     "end": 9.343
+    },
+    {
+     "word": "new",
+     "start": 9.343,
+     "end": 9.613
+    },
+    {
+     "word": "jobs",
+     "start": 9.613,
+     "end": 9.937
+    },
+    {
+     "word": "a",
+     "start": 9.937,
+     "end": 10.099
+    },
+    {
+     "word": "month",
+     "start": 10.099,
+     "end": 10.477
+    },
+    {
+     "word": "to",
+     "start": 10.477,
+     "end": 10.694
+    },
+    {
+     "word": "keep",
+     "start": 10.694,
+     "end": 11.018
+    },
+    {
+     "word": "up.",
+     "start": 11.018,
+     "end": 11.612
+    }
+   ]
+  },
+  {
+   "audio": "jobs-nov-2026/beat_4.wav",
+   "duration": 4.501,
+   "words": [
+    {
+     "word": "In",
+     "start": 0.05,
+     "end": 0.231
+    },
+    {
+     "word": "twenty",
+     "start": 0.231,
+     "end": 0.594
+    },
+    {
+     "word": "twenty-four,",
+     "start": 0.594,
+     "end": 1.5
+    },
+    {
+     "word": "that",
+     "start": 1.5,
+     "end": 1.772
+    },
+    {
+     "word": "number",
+     "start": 1.772,
+     "end": 2.135
+    },
+    {
+     "word": "was",
+     "start": 2.135,
+     "end": 2.362
+    },
+    {
+     "word": "above",
+     "start": 2.362,
+     "end": 2.679
+    },
+    {
+     "word": "one",
+     "start": 2.679,
+     "end": 2.906
+    },
+    {
+     "word": "hundred",
+     "start": 2.906,
+     "end": 3.313
+    },
+    {
+     "word": "fifty",
+     "start": 3.313,
+     "end": 3.631
+    },
+    {
+     "word": "thousand.",
+     "start": 3.631,
+     "end": 4.401
+    }
+   ]
+  },
+  {
+   "audio": "jobs-nov-2026/beat_5.wav",
+   "duration": 5.355,
+   "words": [
+    {
+     "word": "And",
+     "start": 0.05,
+     "end": 0.298
+    },
+    {
+     "word": "first-time",
+     "start": 0.298,
+     "end": 0.893
+    },
+    {
+     "word": "jobless",
+     "start": 0.893,
+     "end": 1.339
+    },
+    {
+     "word": "claims",
+     "start": 1.339,
+     "end": 1.735
+    },
+    {
+     "word": "just",
+     "start": 1.735,
+     "end": 2.033
+    },
+    {
+     "word": "hit",
+     "start": 2.033,
+     "end": 2.281
+    },
+    {
+     "word": "their",
+     "start": 2.281,
+     "end": 2.628
+    },
+    {
+     "word": "lowest",
+     "start": 2.628,
+     "end": 3.024
+    },
+    {
+     "word": "level",
+     "start": 3.024,
+     "end": 3.371
+    },
+    {
+     "word": "in",
+     "start": 3.371,
+     "end": 3.569
+    },
+    {
+     "word": "about",
+     "start": 3.569,
+     "end": 3.916
+    },
+    {
+     "word": "fifty-seven",
+     "start": 3.916,
+     "end": 4.561
+    },
+    {
+     "word": "years.",
+     "start": 4.561,
+     "end": 5.255
+    }
+   ]
+  },
+  {
+   "audio": "jobs-nov-2026/beat_6.wav",
+   "duration": 11.477,
+   "words": [
+    {
+     "word": "So",
+     "start": 0.05,
+     "end": 0.264
+    },
+    {
+     "word": "is",
+     "start": 0.264,
+     "end": 0.477
+    },
+    {
+     "word": "this",
+     "start": 0.477,
+     "end": 0.798
+    },
+    {
+     "word": "a",
+     "start": 0.798,
+     "end": 0.958
+    },
+    {
+     "word": "warning",
+     "start": 0.958,
+     "end": 1.439
+    },
+    {
+     "word": "sign,",
+     "start": 1.439,
+     "end": 2.134
+    },
+    {
+     "word": "or",
+     "start": 2.134,
+     "end": 2.348
+    },
+    {
+     "word": "just",
+     "start": 2.348,
+     "end": 2.668
+    },
+    {
+     "word": "a",
+     "start": 2.668,
+     "end": 2.828
+    },
+    {
+     "word": "smaller",
+     "start": 2.828,
+     "end": 3.309
+    },
+    {
+     "word": "America",
+     "start": 3.309,
+     "end": 3.79
+    },
+    {
+     "word": "at",
+     "start": 3.79,
+     "end": 4.004
+    },
+    {
+     "word": "work?",
+     "start": 4.004,
+     "end": 4.698
+    },
+    {
+     "word": "All",
+     "start": 4.698,
+     "end": 4.966
+    },
+    {
+     "word": "eyes",
+     "start": 4.966,
+     "end": 5.286
+    },
+    {
+     "word": "now",
+     "start": 5.286,
+     "end": 5.553
+    },
+    {
+     "word": "turn",
+     "start": 5.553,
+     "end": 5.874
+    },
+    {
+     "word": "to",
+     "start": 5.874,
+     "end": 6.088
+    },
+    {
+     "word": "the",
+     "start": 6.088,
+     "end": 6.355
+    },
+    {
+     "word": "Federal",
+     "start": 6.355,
+     "end": 6.836
+    },
+    {
+     "word": "Reserve.",
+     "start": 6.836,
+     "end": 7.691
+    },
+    {
+     "word": "Economists",
+     "start": 7.691,
+     "end": 8.332
+    },
+    {
+     "word": "expect",
+     "start": 8.332,
+     "end": 8.759
+    },
+    {
+     "word": "a",
+     "start": 8.759,
+     "end": 8.92
+    },
+    {
+     "word": "rate",
+     "start": 8.92,
+     "end": 9.24
+    },
+    {
+     "word": "hike",
+     "start": 9.24,
+     "end": 9.561
+    },
+    {
+     "word": "at",
+     "start": 9.561,
+     "end": 9.774
+    },
+    {
+     "word": "next",
+     "start": 9.774,
+     "end": 10.095
+    },
+    {
+     "word": "week's",
+     "start": 10.095,
+     "end": 10.522
+    },
+    {
+     "word": "meeting.",
+     "start": 10.522,
+     "end": 11.377
+    }
+   ]
+  },
+  {
+   "audio": "jobs-nov-2026/beat_7.wav",
+   "duration": 4.203,
+   "words": [
+    {
+     "word": "This",
+     "start": 0.05,
+     "end": 0.301
+    },
+    {
+     "word": "is",
+     "start": 0.301,
+     "end": 0.468
+    },
+    {
+     "word": "HUGA",
+     "start": 0.468,
+     "end": 0.718
+    },
+    {
+     "word": "News.",
+     "start": 0.718,
+     "end": 1.262
+    },
+    {
+     "word": "Subscribe,",
+     "start": 1.262,
+     "end": 2.014
+    },
+    {
+     "word": "so",
+     "start": 2.014,
+     "end": 2.181
+    },
+    {
+     "word": "you",
+     "start": 2.181,
+     "end": 2.39
+    },
+    {
+     "word": "don't",
+     "start": 2.39,
+     "end": 2.682
+    },
+    {
+     "word": "miss",
+     "start": 2.682,
+     "end": 2.933
+    },
+    {
+     "word": "what",
+     "start": 2.933,
+     "end": 3.184
+    },
+    {
+     "word": "happens",
+     "start": 3.184,
+     "end": 3.56
+    },
+    {
+     "word": "next.",
+     "start": 3.56,
+     "end": 4.103
+    }
+   ]
+  }
+ ]
+}
