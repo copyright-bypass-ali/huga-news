@@ -49,6 +49,7 @@
     {
      "key": "hearing_jensen_1",
      "alt": [
+      "hearing_jensen_fleet",
       "jensen_huang"
      ],
      "cue": "nvidia",
@@ -161,8 +162,9 @@
    "headline": "HUANG: CHIPS ARE BEING SMUGGLED",
    "media": [
     {
-     "key": "hearing_jensen_1",
+     "key": "smuggled",
      "alt": [
+      "hearing_jensen_1",
       "jensen_huang"
      ],
      "title": "HUANG TESTIFIES · DEC 3"
@@ -193,9 +195,10 @@
      "title": "NVIDIA GPU"
     },
     {
-     "key": "hearing_jensen_2",
+     "key": "confidential",
      "alt": [
-      "jensen_huang_2",
+      "hearing_jensen_2",
+      "hearing_jensen_1",
       "jensen_huang"
      ],
      "cue": "alice",
@@ -311,8 +314,10 @@
      "title": "NVIDIA GPU"
     },
     {
-     "key": "hearing_jensen_2",
+     "key": "sorry",
      "alt": [
+      "hearing_jensen_fleet",
+      "hearing_jensen_2",
       "jensen_huang"
      ],
      "cue": "technology",
