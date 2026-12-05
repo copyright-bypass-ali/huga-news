@@ -1,7 +1,11 @@
 """Generate narration for a story, one WAV per beat, plus word timings.
 
 Usage:
-  python scripts/tts.py content/<id>/script.json --provider openai|kokoro|fish|google|replicavox [--voice ID]
+  python scripts/tts.py content/<id>/script.json [--provider auto|replicavox|cartesia|fish|openai|google|kokoro] [--voice ID]
+
+auto (default) tries providers in TTS_ORDER (default replicavox,cartesia,fish,openai,google,kokoro),
+skipping any without a key, and uses the first that voices every beat. Per-provider voices:
+REPLICAVOX_VOICE, CARTESIA_VOICE (name or id), FISH_VOICE, OPENAI_VOICE, GOOGLE_VOICE, KOKORO_VOICE.
 
 Writes public/<id>/beat_<n>.wav and src/generated/<id>.json (durations + word times).
 OpenAI needs OPENAI_API_KEY, Fish needs FISH_API_KEY, Google needs GOOGLE_TTS_API_KEY.
@@ -130,12 +134,58 @@ def replicavox_beats(beats, outdir, voice):
         body = json.dumps({"model": model, "voice": voice or "Archer", "input": b["text"],
                            "response_format": "wav"}).encode()
         req = urllib.request.Request("https://api.replicavox.com/v1/audio/speech", data=body,
-                                     headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"})
+                                     headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json",
+                                              "User-Agent": "huga-studio/1.0"})
         raw = outdir / f"beat_{i}.raw"
         raw.write_bytes(urllib.request.urlopen(req, timeout=180).read())
         p = outdir / f"beat_{i}.wav"
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", raw, "-ar", "24000", "-ac", "1", p], check=True)
         raw.unlink()
+        res.append((p, None))
+    return res
+
+
+def _http(url, key, body=None, extra=None, timeout=180):
+    import urllib.request
+    h = {"Authorization": f"Bearer {key}", "User-Agent": "huga-studio/1.0"}
+    if body is not None:
+        h["Content-Type"] = "application/json"
+    h.update(extra or {})
+    req = urllib.request.Request(url, data=None if body is None else json.dumps(body).encode(), headers=h)
+    return urllib.request.urlopen(req, timeout=timeout).read()
+
+
+CARTESIA_HDR = {"Cartesia-Version": "2026-08-14"}
+
+
+def cartesia_voice_id(key, voice):
+    """Accept a voice UUID, or a name like "Miles" that is looked up in the voice library."""
+    if re.fullmatch(r"[0-9a-f-]{36}", voice):
+        return voice
+    import urllib.parse
+    data = json.loads(_http("https://api.cartesia.ai/voices?" + urllib.parse.urlencode({"q": voice, "limit": 100}),
+                            key, extra=CARTESIA_HDR))
+    items = data.get("data", data) if isinstance(data, dict) else data
+    for v in items:
+        if v.get("name", "").lower().startswith(voice.lower()):
+            return v["id"]
+    raise RuntimeError(f"Cartesia voice '{voice}' not found; set CARTESIA_VOICE to its id")
+
+
+def cartesia_beats(beats, outdir, voice):
+    """Cartesia Sonic. Needs CARTESIA_API_KEY. Free plan is non-commercial; Pro ($5/mo) allows it."""
+    key = os.environ.get("CARTESIA_API_KEY")
+    if not key:
+        sys.exit("CARTESIA_API_KEY is not set")
+    vid = cartesia_voice_id(key, voice or "Miles")
+    model = os.environ.get("CARTESIA_MODEL", "sonic-3.6")
+    res = []
+    for i, b in enumerate(beats):
+        audio = _http("https://api.cartesia.ai/tts/bytes", key, extra=CARTESIA_HDR, body={
+            "model_id": model, "transcript": b["text"], "voice": {"id": vid}, "language": "en",
+            "output_format": {"container": "wav", "encoding": "pcm_s16le", "sample_rate": 24000}})
+        p = outdir / f"beat_{i}.wav"
+        p.write_bytes(audio)
         res.append((p, None))
     return res
 
@@ -150,27 +200,54 @@ def load_env():
                 os.environ.setdefault(k.strip(), v.strip().strip('"'))
 
 
+PROVIDERS = {
+    "replicavox": (lambda bt, o, v: replicavox_beats(bt, o, v), "REPLICAVOX_API_KEY", None),
+    "cartesia": (lambda bt, o, v: cartesia_beats(bt, o, v), "CARTESIA_API_KEY", None),
+    "fish": (lambda bt, o, v: fish_beats(bt, o, v), "FISH_API_KEY", None),
+    "openai": (lambda bt, o, v: openai_beats(bt, o, v), "OPENAI_API_KEY", "ash"),
+    "google": (lambda bt, o, v: google_beats(bt, o, v), "GOOGLE_TTS_API_KEY", None),
+    "kokoro": (lambda bt, o, v: kokoro_beats(bt, o, v), None, "am_michael"),
+}
+DEFAULT_ORDER = "replicavox,cartesia,fish,openai,google,kokoro"
+
+
+def run_auto(beats, outdir):
+    """Try providers in TTS_ORDER until one voices every beat. One provider per video,
+    so the voice never changes mid-story. Providers without a key are skipped."""
+    for name in os.environ.get("TTS_ORDER", DEFAULT_ORDER).split(","):
+        name = name.strip()
+        if name not in PROVIDERS:
+            continue
+        fn, keyvar, default_voice = PROVIDERS[name]
+        if keyvar and not os.environ.get(keyvar):
+            print(f"[auto] skip {name}: no {keyvar}")
+            continue
+        voice = os.environ.get(f"{name.upper()}_VOICE") or default_voice
+        try:
+            print(f"[auto] trying {name}")
+            return name, fn(beats, outdir, voice)
+        except (Exception, SystemExit) as e:  # quota, auth, network...
+            print(f"[auto] {name} failed: {str(e)[:200]}")
+    sys.exit("all voice providers failed")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("script")
-    ap.add_argument("--provider", default="openai", choices=["openai", "kokoro", "fish", "google", "replicavox"])
+    ap.add_argument("--provider", default="auto", choices=["auto"] + list(PROVIDERS))
     ap.add_argument("--voice", default=None)
     a = ap.parse_args()
     load_env()
-    story = json.loads(Path(a.script).read_text())
+    story = json.loads(Path(a.script).read_text(encoding="utf-8"))
     sid = story["id"]
     outdir = ROOT / "public" / sid
     outdir.mkdir(parents=True, exist_ok=True)
-    if a.provider == "kokoro":
-        res = kokoro_beats(story["beats"], outdir, a.voice or "am_michael")
-    elif a.provider == "replicavox":
-        res = replicavox_beats(story["beats"], outdir, a.voice)
-    elif a.provider == "google":
-        res = google_beats(story["beats"], outdir, a.voice)
-    elif a.provider == "fish":
-        res = fish_beats(story["beats"], outdir, a.voice)
+    if a.provider == "auto":
+        used, res = run_auto(story["beats"], outdir)
     else:
-        res = openai_beats(story["beats"], outdir, a.voice or "ash")
+        fn, _, default_voice = PROVIDERS[a.provider]
+        used = a.provider
+        res = fn(story["beats"], outdir, a.voice or os.environ.get(f"{used.upper()}_VOICE") or default_voice)
     beats = []
     for b, (p, words) in zip(story["beats"], res):
         dur = wav_duration(p)
@@ -178,8 +255,8 @@ def main():
                       "words": words or estimate_words(b["text"], dur)})
     gen = ROOT / "src" / "generated"
     gen.mkdir(parents=True, exist_ok=True)
-    (gen / f"{sid}.json").write_text(json.dumps({"provider": a.provider, "beats": beats}, indent=1))
-    print(f"{len(beats)} beats, {sum(b['duration'] for b in beats):.1f}s total")
+    (gen / f"{sid}.json").write_text(json.dumps({"provider": used, "beats": beats}, indent=1), encoding="utf-8")
+    print(f"{used}: {len(beats)} beats, {sum(b['duration'] for b in beats):.1f}s total")
 
 
 if __name__ == "__main__":

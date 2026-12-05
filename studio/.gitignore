@@ -3,3 +3,4 @@ out/
 models/
 *.raw.wav
 .env
+__pycache__/
