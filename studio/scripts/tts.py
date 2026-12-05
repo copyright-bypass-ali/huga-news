@@ -1,7 +1,7 @@
 """Generate narration for a story, one WAV per beat, plus word timings.
 
 Usage:
-  python scripts/tts.py content/<id>/script.json --provider openai|kokoro|fish|google [--voice ID]
+  python scripts/tts.py content/<id>/script.json --provider openai|kokoro|fish|google|replicavox [--voice ID]
 
 Writes public/<id>/beat_<n>.wav and src/generated/<id>.json (durations + word times).
 OpenAI needs OPENAI_API_KEY, Fish needs FISH_API_KEY, Google needs GOOGLE_TTS_API_KEY.
@@ -117,6 +117,29 @@ def google_beats(beats, outdir, voice):
     return res
 
 
+def replicavox_beats(beats, outdir, voice):
+    """ReplicaVox (OpenAI-compatible). Needs REPLICAVOX_API_KEY. Free plan is personal use only;
+    monetized videos need a paid plan. Model from REPLICAVOX_MODEL (default replicavox-expressive-v2)."""
+    import urllib.request
+    key = os.environ.get("REPLICAVOX_API_KEY")
+    if not key:
+        sys.exit("REPLICAVOX_API_KEY is not set")
+    model = os.environ.get("REPLICAVOX_MODEL", "replicavox-expressive-v2")
+    res = []
+    for i, b in enumerate(beats):
+        body = json.dumps({"model": model, "voice": voice or "Archer", "input": b["text"],
+                           "response_format": "wav"}).encode()
+        req = urllib.request.Request("https://api.replicavox.com/v1/audio/speech", data=body,
+                                     headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"})
+        raw = outdir / f"beat_{i}.raw"
+        raw.write_bytes(urllib.request.urlopen(req, timeout=180).read())
+        p = outdir / f"beat_{i}.wav"
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", raw, "-ar", "24000", "-ac", "1", p], check=True)
+        raw.unlink()
+        res.append((p, None))
+    return res
+
+
 def load_env():
     """Read KEY=VALUE lines from studio/.env (never committed) into the environment."""
     f = ROOT / ".env"
@@ -130,7 +153,7 @@ def load_env():
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("script")
-    ap.add_argument("--provider", default="openai", choices=["openai", "kokoro", "fish", "google"])
+    ap.add_argument("--provider", default="openai", choices=["openai", "kokoro", "fish", "google", "replicavox"])
     ap.add_argument("--voice", default=None)
     a = ap.parse_args()
     load_env()
@@ -140,6 +163,8 @@ def main():
     outdir.mkdir(parents=True, exist_ok=True)
     if a.provider == "kokoro":
         res = kokoro_beats(story["beats"], outdir, a.voice or "am_michael")
+    elif a.provider == "replicavox":
+        res = replicavox_beats(story["beats"], outdir, a.voice)
     elif a.provider == "google":
         res = google_beats(story["beats"], outdir, a.voice)
     elif a.provider == "fish":
