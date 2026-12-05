@@ -9,6 +9,13 @@ Turns a sourced news script into a branded, papercut-style HUGA NEWS video.
 - `scripts/make_sfx.sh`: synthesises the placeholder whoosh and music bed.
 - `src/`: Remotion video. Papercut scenes (`src/scenes`), HUGA bug, BREAKING ticker, word-synced captions, source chip, red-white-navy paper wipes, film grain.
 
+## Voices and automatic fallback
+`python scripts/tts.py <script.json>` uses `--provider auto` by default: it tries the providers in
+`TTS_ORDER` (default `replicavox,cartesia,fish,openai,google,kokoro`), skips any without a key in `.env`,
+and keeps the first one that voices every beat, so one video never mixes voices. Kokoro (free, offline)
+is the last resort. Pick a voice per provider with `REPLICAVOX_VOICE`, `CARTESIA_VOICE` (name or id), etc.
+Free plans of ReplicaVox and Cartesia are non-commercial; use a paid plan for monetized videos.
+
 ## Make a video
 ```bash
 cd studio
