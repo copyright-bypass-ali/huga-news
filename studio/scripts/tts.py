@@ -130,7 +130,8 @@ def replicavox_beats(beats, outdir, voice):
         body = json.dumps({"model": model, "voice": voice or "Archer", "input": b["text"],
                            "response_format": "wav"}).encode()
         req = urllib.request.Request("https://api.replicavox.com/v1/audio/speech", data=body,
-                                     headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"})
+                                     headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json",
+                                              "User-Agent": "huga-studio/1.0"})
         raw = outdir / f"beat_{i}.raw"
         raw.write_bytes(urllib.request.urlopen(req, timeout=180).read())
         p = outdir / f"beat_{i}.wav"
