@@ -206,7 +206,7 @@ def deepgram_beats(beats, outdir, voice):
     key = os.environ.get("DEEPGRAM_API_KEY")
     if not key:
         sys.exit("DEEPGRAM_API_KEY is not set")
-    q = urllib.parse.urlencode({"model": voice or "aura-2-orion-en", "encoding": "linear16",
+    q = urllib.parse.urlencode({"model": voice or "aura-2-orpheus-en", "encoding": "linear16",
                                 "container": "wav", "sample_rate": 24000})
     res = []
     for i, b in enumerate(beats):
@@ -222,7 +222,7 @@ def deepgram_beats(beats, outdir, voice):
 PROVIDERS = {
     "replicavox": (lambda bt, o, v: replicavox_beats(bt, o, v), "REPLICAVOX_API_KEY", None),
     "cartesia": (lambda bt, o, v: cartesia_beats(bt, o, v), "CARTESIA_API_KEY", None),
-    "deepgram": (lambda bt, o, v: deepgram_beats(bt, o, v), "DEEPGRAM_API_KEY", "aura-2-orion-en"),
+    "deepgram": (lambda bt, o, v: deepgram_beats(bt, o, v), "DEEPGRAM_API_KEY", "aura-2-orpheus-en"),
     "fish": (lambda bt, o, v: fish_beats(bt, o, v), "FISH_API_KEY", None),
     "openai": (lambda bt, o, v: openai_beats(bt, o, v), "OPENAI_API_KEY", "ash"),
     "google": (lambda bt, o, v: google_beats(bt, o, v), "GOOGLE_TTS_API_KEY", None),
