@@ -85,7 +85,7 @@ export const SourceWindow: React.FC<{cues: MediaCue[]; media: Record<string, Med
           const t0 = starts[i];
           const local = f - t0;
           const o = i === cur ? ease(f, t0, t0 + 10, 0, 1) : 1;
-          const s = interpolate(local, [0, 240], [1.04, 1.16], {extrapolateRight: 'clamp'});
+          const s = interpolate(local, [0, 10, 200], [1.18, 1.08, 1.28], {extrapolateRight: 'clamp'}); // punch in, then a steady push
           const mi = media[it.key];
           const src = staticFile(`${dir}/media/${mi.file}`);
           const style: React.CSSProperties = {position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: it.fit || 'cover', objectPosition: it.focus || '50% 30%', transform: `scale(${s})`, opacity: o, background: it.bg || '#000', padding: it.fit === 'contain' ? 40 : 0, boxSizing: 'border-box'};

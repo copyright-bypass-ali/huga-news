@@ -97,6 +97,11 @@
      "key": "nvidia_hq",
      "cue": "eleven",
      "title": "NVIDIA HQ · SANTA CLARA"
+    },
+    {
+     "key": "donald_trump",
+     "cue": "president",
+     "title": "PRESIDENT DONALD TRUMP"
     }
    ]
   },
