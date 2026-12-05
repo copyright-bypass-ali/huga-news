@@ -4,7 +4,7 @@ Turns a sourced news script into a branded, papercut-style HUGA NEWS video.
 
 ## What's in v1
 - `content/<story>/script.json`: the story. Each beat has narration text, a scene type, scene data and the source it comes from. Every fact must trace to a listed source.
-- `scripts/tts.py`: narration, one WAV per beat. `--provider kokoro` (free, offline, Apache-2.0) or `--provider openai` (needs `OPENAI_API_KEY`, voice `ash` by default).
+- `scripts/tts.py`: narration, one WAV per beat. `--provider kokoro` (free, offline, Apache-2.0) `--provider openai` (needs `OPENAI_API_KEY`, voice `ash` by default) or `--provider fish` (Fish Audio cloud, needs `FISH_API_KEY`; `FISH_MODEL=s3-pro-free` for free testing, `--voice <reference_id>` to pick a voice).
 - `scripts/align.py`: use one narration file instead (e.g. downloaded from openai.fm). Splits it into beats from the pauses.
 - `scripts/make_sfx.sh`: synthesises the placeholder whoosh and music bed.
 - `src/`: Remotion video. Papercut scenes (`src/scenes`), HUGA bug, BREAKING ticker, word-synced captions, source chip, red-white-navy paper wipes, film grain.

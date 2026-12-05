@@ -1,10 +1,10 @@
 """Generate narration for a story, one WAV per beat, plus word timings.
 
 Usage:
-  python scripts/tts.py content/<id>/script.json --provider openai|kokoro [--voice ash]
+  python scripts/tts.py content/<id>/script.json --provider openai|kokoro|fish [--voice ID]
 
 Writes public/<id>/beat_<n>.wav and src/generated/<id>.json (durations + word times).
-OpenAI needs OPENAI_API_KEY in the environment. Never commit the key.
+OpenAI needs OPENAI_API_KEY, Fish needs FISH_API_KEY. Never commit keys.
 """
 import argparse, json, os, re, subprocess, sys, wave
 from pathlib import Path
@@ -70,10 +70,35 @@ def openai_beats(beats, outdir, voice):
     return res
 
 
+def fish_beats(beats, outdir, voice):
+    """Fish Audio cloud TTS. Needs FISH_API_KEY. Model from FISH_MODEL (default s3-pro;
+    s3-pro-free is free for testing). `voice` is an optional Fish voice reference_id."""
+    import urllib.request
+    key = os.environ.get("FISH_API_KEY")
+    if not key:
+        sys.exit("FISH_API_KEY is not set")
+    model = os.environ.get("FISH_MODEL", "s3-pro")
+    res = []
+    for i, b in enumerate(beats):
+        payload = {"text": b["text"], "format": "wav"}
+        if voice:
+            payload["reference_id"] = voice
+        req = urllib.request.Request("https://api.fish.audio/v1/tts", data=json.dumps(payload).encode(),
+                                     headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json",
+                                              "model": model})
+        raw = outdir / f"beat_{i}.raw.wav"
+        raw.write_bytes(urllib.request.urlopen(req, timeout=180).read())
+        p = outdir / f"beat_{i}.wav"
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", raw, "-ar", "24000", "-ac", "1", p], check=True)
+        raw.unlink()
+        res.append((p, None))
+    return res
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("script")
-    ap.add_argument("--provider", default="openai", choices=["openai", "kokoro"])
+    ap.add_argument("--provider", default="openai", choices=["openai", "kokoro", "fish"])
     ap.add_argument("--voice", default=None)
     a = ap.parse_args()
     story = json.loads(Path(a.script).read_text())
@@ -82,6 +107,8 @@ def main():
     outdir.mkdir(parents=True, exist_ok=True)
     if a.provider == "kokoro":
         res = kokoro_beats(story["beats"], outdir, a.voice or "am_michael")
+    elif a.provider == "fish":
+        res = fish_beats(story["beats"], outdir, a.voice)
     else:
         res = openai_beats(story["beats"], outdir, a.voice or "ash")
     beats = []
