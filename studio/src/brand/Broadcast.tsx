@@ -134,3 +134,22 @@ export const BroadcastBug: React.FC = () => (
     <div style={{marginLeft: 16, alignSelf: 'center', fontFamily: F.head, fontSize: 30, color: ACCENT, letterSpacing: 3}}>NEWS ANALYSIS</div>
   </div>
 );
+
+/** Real hearing moment with its own sound, shown wide across both panels, quote on the breaking bar. */
+export const Soundbite: React.FC<{src: string; speaker: string; tag?: string}> = ({src, speaker, tag}) => {
+  const f = useCurrentFrame();
+  const s = interpolate(f, [0, 8, 300], [1.12, 1.03, 1.12], {extrapolateRight: 'clamp'});
+  const tagIn = ease(f, 4, 14, 0, 1);
+  return (
+    <Frame x={PANEL.x} y={PANEL.y} w={SIDE.x + SIDE.w - PANEL.x} h={PANEL.h} inAt={-12}>
+      <OffthreadVideo src={src} style={{position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', objectPosition: '50% 35%', transform: `scale(${s})`}} />
+      <div style={{position: 'absolute', left: 24, top: 22, display: 'flex', gap: 10, opacity: tagIn}}>
+        <div style={{background: C.red, color: C.white, fontFamily: F.head, fontSize: 30, padding: '4px 14px', letterSpacing: 2}}>{tag || 'SENATE HEARING · DEC 3'}</div>
+      </div>
+      <div style={{position: 'absolute', left: 24, bottom: 22, opacity: tagIn, transform: `translateX(${(1 - tagIn) * -30}px)`, background: 'rgba(5,19,46,.85)', borderLeft: `6px solid ${C.gold}`, padding: '8px 18px', fontFamily: F.head, fontSize: 40, color: C.white, letterSpacing: 1}}>
+        {speaker}
+      </div>
+      <div style={{position: 'absolute', right: 14, top: 18, background: 'rgba(0,0,0,.72)', color: C.white, fontFamily: F.body, fontWeight: 600, fontSize: 17, padding: '5px 10px'}}>Source: U.S. Senate Banking Committee video · Public domain</div>
+    </Frame>
+  );
+};

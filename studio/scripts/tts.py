@@ -371,19 +371,22 @@ def main():
     sid = story["id"]
     outdir = ROOT / "public" / sid
     outdir.mkdir(parents=True, exist_ok=True)
+    from soundbites import is_soundbite, merge
+    voiced = [b for b in story["beats"] if not is_soundbite(b)]
     if a.provider == "auto":
-        used, res = run_auto(story["beats"], outdir)
+        used, res = run_auto(voiced, outdir)
     else:
         _, _, default_voice = PROVIDERS[a.provider]
         used = a.provider
-        res = produce(used, story["beats"], outdir, a.voice or os.environ.get(f"{used.upper()}_VOICE") or default_voice)
+        res = produce(used, voiced, outdir, a.voice or os.environ.get(f"{used.upper()}_VOICE") or default_voice)
     beats = []
-    for b, (p, words) in zip(story["beats"], res):
+    for b, (p, words) in zip(voiced, res):
         dur = wav_duration(p)
         beats.append({"audio": f"{sid}/{p.name}", "duration": round(dur, 3),
                       "words": words or whisper_words(p, b["text"]) or estimate_words(b["text"], dur)})
     gen = ROOT / "src" / "generated"
     gen.mkdir(parents=True, exist_ok=True)
+    beats = merge(story, beats)
     (gen / f"{sid}.json").write_text(json.dumps({"provider": used, "beats": beats}, indent=1), encoding="utf-8")
     synced = "whisper" if _WHISPER is not None else "estimated"
     print(f"word timings: {synced}")

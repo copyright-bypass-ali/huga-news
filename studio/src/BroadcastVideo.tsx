@@ -1,7 +1,7 @@
 import React, {useEffect, useState} from 'react';
 import {AbsoluteFill, Audio, Sequence, continueRender, delayRender, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import {Wipe} from './brand/Brand';
-import {BroadcastBug, Frame, LowerBar, MediaItem, PANEL, PanelScene, SourceWindow, StudioBg} from './brand/Broadcast';
+import {BroadcastBug, Frame, LowerBar, MediaItem, PANEL, PanelScene, Soundbite, SourceWindow, StudioBg} from './brand/Broadcast';
 import {ease} from './lib/motion';
 import {Slot, Timings, buildTimeline} from './timeline';
 import type {Story} from './NewsVideo';
@@ -29,7 +29,8 @@ const useManifest = (id: string) => {
 const Headline: React.FC<{text: string}> = ({text}) => {
   const f = useCurrentFrame();
   const o = ease(f, 0, 10, 0, 1);
-  return <div style={{opacity: o, transform: `translateY(${(1 - o) * 14}px)`}}>{text}</div>;
+  const size = text.length > 95 ? 30 : text.length > 70 ? 36 : text.length > 52 ? 44 : 56;
+  return <div style={{opacity: o, transform: `translateY(${(1 - o) * 14}px)`, fontSize: size, whiteSpace: size < 40 ? 'normal' : 'nowrap', lineHeight: 1.05}}>{text}</div>;
 };
 
 export const BroadcastVideo: React.FC<{story: Story; timings: Timings; scenes: Record<string, React.FC<any>>}> = ({story, timings, scenes}) => {
@@ -47,6 +48,7 @@ export const BroadcastVideo: React.FC<{story: Story; timings: Timings; scenes: R
         <Frame x={PANEL.x} y={PANEL.y} w={PANEL.w} h={PANEL.h}>
           {slots.slice(0, -1).map((s: Slot, i) => {
             const beat = story.beats[i];
+            if (beat.scene === 'soundbite') return null;
             const Scene = scenes[beat.scene];
             return (
               <Sequence key={i} from={s.from} durationInFrames={s.dur} name={`${i} ${beat.scene}`}>
@@ -72,9 +74,18 @@ export const BroadcastVideo: React.FC<{story: Story; timings: Timings; scenes: R
         })}
         {slots.slice(0, -1).map((s, i) => {
           const beat = story.beats[i] as any;
+          if (beat.scene !== 'soundbite' || !media[beat.clip]) return null;
+          return (
+            <Sequence key={'sb' + i} from={s.from} durationInFrames={s.dur} name={`soundbite ${i}`}>
+              <Soundbite src={staticFile(`${story.id}/media/${media[beat.clip].file}`)} speaker={beat.speaker} tag={beat.tag} />
+            </Sequence>
+          );
+        })}
+        {slots.slice(0, -1).map((s, i) => {
+          const beat = story.beats[i] as any;
           return (
             <Sequence key={'h' + i} from={s.from} durationInFrames={s.dur} name={`bar ${i}`}>
-              <LowerBar headline={<Headline text={beat.headline || story.title} /> as any} ticker={story.ticker} />
+              <LowerBar headline={<Headline text={beat.scene === 'soundbite' ? `“${beat.quote}”` : beat.headline || story.title} /> as any} ticker={story.ticker} />
             </Sequence>
           );
         })}

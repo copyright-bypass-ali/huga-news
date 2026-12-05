@@ -14,12 +14,41 @@
    "id": "ap",
    "label": "Associated Press (via ClickOnDetroit), Dec 4 2026",
    "url": "https://www.clickondetroit.com/news/politics/2026/12/04/nvidia-faces-challenges-despite-huangs-return-from-congressional-scrutiny-to-lack-of-successor/"
+  },
+  {
+   "id": "senate",
+   "label": "U.S. Senate Banking Committee hearing video, Dec 3 2026 (public domain)",
+   "url": "https://commons.wikimedia.org/wiki/File:Protecting_America%27s_AI_Advantage_%E2%80%93_Oversight_of_U.S._Export_Controls_(3_Dec_2026_senate_hearing).webm"
   }
  ],
  "credits": [
   "Capitol footage: U.S. Army, \"Veterans Day- We Salute You!\" (2020), via Wikimedia Commons, public domain"
  ],
  "beats": [
+  {
+   "scene": "soundbite",
+   "source": "senate",
+   "clip": "sb_a",
+   "speaker": "SEN. ELIZABETH WARREN (D-MA)",
+   "quote": "You lied to the public and you lied to your investors.",
+   "text": ""
+  },
+  {
+   "scene": "soundbite",
+   "source": "senate",
+   "clip": "sb_b",
+   "speaker": "JENSEN HUANG · NVIDIA CEO",
+   "quote": "No red flags from our work with Megaspeed was ever raised.",
+   "text": ""
+  },
+  {
+   "scene": "soundbite",
+   "source": "senate",
+   "clip": "sb_c",
+   "speaker": "SENATOR, BANKING COMMITTEE",
+   "quote": "You sold us out just to keep that stock market high.",
+   "text": ""
+  },
   {
    "scene": "hearing",
    "source": "aj",
@@ -107,6 +136,14 @@
    ]
   },
   {
+   "scene": "soundbite",
+   "source": "senate",
+   "clip": "sb_d",
+   "speaker": "JENSEN HUANG · NVIDIA CEO",
+   "quote": "The president never acknowledged that.",
+   "text": ""
+  },
+  {
    "scene": "network",
    "source": "ap",
    "text": "At the center is Megaspeed, a Singapore company under U.S. investigation for allegedly diverting Nvidia chips to China. One of its senior executives, Alice Huang, had a relationship with Jensen Huang. Reports link her to Chinese intelligence. China rejects that.",
@@ -147,6 +184,15 @@
      "bg": "#DE2910"
     }
    ]
+  },
+  {
+   "scene": "soundbite",
+   "source": "senate",
+   "clip": "sb_e",
+   "speaker": "SENATOR, BANKING COMMITTEE",
+   "quote": "…buying billions of dollars worth of Nvidia chips… whose main customers were Chinese military companies",
+   "text": "",
+   "tag": "SENATOR'S ALLEGATION"
   },
   {
    "scene": "quote",

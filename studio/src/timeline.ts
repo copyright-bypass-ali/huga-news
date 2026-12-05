@@ -4,7 +4,7 @@ import {Word} from './lib/motion';
 export type Timings = {
   provider: string;
   audio?: string; // single narration file (e.g. uploaded from openai.fm), word times absolute
-  beats: {audio?: string; start?: number; duration: number; words: Word[]}[];
+  beats: {audio?: string; clip?: string; start?: number; duration: number; words: Word[]}[];
 };
 
 /** One scene on the timeline. Word times are seconds from the slot's first frame. */

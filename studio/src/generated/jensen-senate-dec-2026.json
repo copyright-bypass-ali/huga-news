@@ -2,6 +2,21 @@
  "provider": "kokoro",
  "beats": [
   {
+   "clip": "sb_a",
+   "duration": 5.0,
+   "words": []
+  },
+  {
+   "clip": "sb_b",
+   "duration": 6.0,
+   "words": []
+  },
+  {
+   "clip": "sb_c",
+   "duration": 5.0,
+   "words": []
+  },
+  {
    "audio": "jensen-senate-dec-2026/beat_0.wav",
    "duration": 11.605,
    "words": [
@@ -294,6 +309,11 @@
    ]
   },
   {
+   "clip": "sb_d",
+   "duration": 4.0,
+   "words": []
+  },
+  {
    "audio": "jensen-senate-dec-2026/beat_2.wav",
    "duration": 19.435,
    "words": [
@@ -498,6 +518,11 @@
      "end": 19.335
     }
    ]
+  },
+  {
+   "clip": "sb_e",
+   "duration": 9.0,
+   "words": []
   },
   {
    "audio": "jensen-senate-dec-2026/beat_3.wav",
