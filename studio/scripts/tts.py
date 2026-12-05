@@ -163,6 +163,7 @@ def cartesia_voice_id(key, voice):
     if re.fullmatch(r"[0-9a-f-]{36}", voice):
         return voice
     import urllib.parse
+    voice = voice.split(" - ")[0].strip()  # the website shows "Name - description"
     data = json.loads(_http("https://api.cartesia.ai/voices?" + urllib.parse.urlencode({"q": voice, "limit": 100}),
                             key, extra=CARTESIA_HDR))
     items = data.get("data", data) if isinstance(data, dict) else data
@@ -231,6 +232,28 @@ PROVIDERS = {
 DEFAULT_ORDER = "replicavox,cartesia,deepgram,fish,openai,google,kokoro"
 
 
+def normalise(res, beats):
+    """Re-encode every clip through ffmpeg so the WAV header is correct (streamed APIs such as
+    Deepgram and Cartesia send a placeholder length), then sanity-check the durations."""
+    out = []
+    for (p, words), b in zip(res, beats):
+        tmp = p.with_suffix(".norm.wav")
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(p), "-ar", "24000", "-ac", "1",
+                        "-c:a", "pcm_s16le", str(tmp)], check=True)
+        tmp.replace(p)
+        dur = wav_duration(p)
+        limit = max(10.0, len(b["text"].split()) * 1.5)  # ~0.4 s per word is normal speech
+        if not 0.3 < dur < limit:
+            raise RuntimeError(f"{p.name}: implausible duration {dur:.1f}s")
+        out.append((p, words))
+    return out
+
+
+def produce(name, beats, outdir, voice):
+    fn = PROVIDERS[name][0]
+    return normalise(fn(beats, outdir, voice), beats)
+
+
 def run_auto(beats, outdir):
     """Try providers in TTS_ORDER until one voices every beat. One provider per video,
     so the voice never changes mid-story. Providers without a key are skipped."""
@@ -245,7 +268,7 @@ def run_auto(beats, outdir):
         voice = os.environ.get(f"{name.upper()}_VOICE") or default_voice
         try:
             print(f"[auto] trying {name}")
-            return name, fn(beats, outdir, voice)
+            return name, produce(name, beats, outdir, voice)
         except (Exception, SystemExit) as e:  # quota, auth, network...
             print(f"[auto] {name} failed: {str(e)[:200]}")
     sys.exit("all voice providers failed")
@@ -265,9 +288,9 @@ def main():
     if a.provider == "auto":
         used, res = run_auto(story["beats"], outdir)
     else:
-        fn, _, default_voice = PROVIDERS[a.provider]
+        _, _, default_voice = PROVIDERS[a.provider]
         used = a.provider
-        res = fn(story["beats"], outdir, a.voice or os.environ.get(f"{used.upper()}_VOICE") or default_voice)
+        res = produce(used, story["beats"], outdir, a.voice or os.environ.get(f"{used.upper()}_VOICE") or default_voice)
     beats = []
     for b, (p, words) in zip(story["beats"], res):
         dur = wav_duration(p)
