@@ -16,6 +16,9 @@ on:
       voice:
         description: Voice name (blank = default, e.g. en-US-Chirp3-HD-Charon)
         default: ''
+      fish_model:
+        description: Fish Audio model (s3-pro-free is free, s3-pro is paid)
+        default: s3-pro-free
 
 jobs:
   render:
@@ -50,6 +53,7 @@ jobs:
         env:
           GOOGLE_TTS_API_KEY: ${{ secrets.GOOGLE_TTS_API_KEY }}
           FISH_API_KEY: ${{ secrets.FISH_API_KEY }}
+          FISH_MODEL: ${{ inputs.fish_model }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           STORY: ${{ inputs.story }}
           PROVIDER: ${{ inputs.provider }}
