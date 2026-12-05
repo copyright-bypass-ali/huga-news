@@ -18,7 +18,7 @@
   {
    "id": "senate",
    "label": "U.S. Senate Banking Committee hearing video, Dec 3 2026 (public domain)",
-   "url": "https://commons.wikimedia.org/wiki/File:Protecting_America%27s_AI_Advantage_%E2%80%93_Oversight_of_U.S._Export_Controls_(3_Dec_2026_senate_hearing).webm"
+   "url": "https://commons.wikimedia.org/wiki/File:Protecting_America%E2%80%99s_AI_Advantage-_Oversight_of_U.S._Export_Controls_(3_Dec_2026_senate_hearing).webm"
   }
  ],
  "credits": [
@@ -37,7 +37,7 @@
    "scene": "soundbite",
    "source": "senate",
    "clip": "sb_b",
-   "speaker": "JENSEN HUANG · NVIDIA CEO",
+   "speaker": "SEN. JOHN KENNEDY (R-LA) · HUANG ANSWERS",
    "quote": "No red flags from our work with Megaspeed was ever raised.",
    "text": ""
   },
@@ -45,7 +45,7 @@
    "scene": "soundbite",
    "source": "senate",
    "clip": "sb_c",
-   "speaker": "SENATOR, BANKING COMMITTEE",
+   "speaker": "SEN. RUBEN GALLEGO (D-AZ)",
    "quote": "You sold us out just to keep that stock market high.",
    "text": ""
   },
@@ -139,7 +139,7 @@
    "scene": "soundbite",
    "source": "senate",
    "clip": "sb_d",
-   "speaker": "JENSEN HUANG · NVIDIA CEO",
+   "speaker": "HUANG ANSWERS SEN. MARK WARNER (D-VA)",
    "quote": "The president never acknowledged that.",
    "text": ""
   },
@@ -189,7 +189,7 @@
    "scene": "soundbite",
    "source": "senate",
    "clip": "sb_e",
-   "speaker": "SENATOR, BANKING COMMITTEE",
+   "speaker": "SEN. JOHN KENNEDY (R-LA)",
    "quote": "…buying billions of dollars worth of Nvidia chips… whose main customers were Chinese military companies",
    "text": "",
    "tag": "SENATOR'S ALLEGATION"
