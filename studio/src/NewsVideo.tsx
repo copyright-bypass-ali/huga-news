@@ -21,6 +21,7 @@ import {Senators} from './scenes/kit/Senators';
 import {Market} from './scenes/kit/Market';
 import {Checklist} from './scenes/kit/Checklist';
 import {Next} from './scenes/kit/Next';
+import {BroadcastVideo} from './BroadcastVideo';
 
 export type Story = {
   id: string;
@@ -28,6 +29,7 @@ export type Story = {
   ticker: string;
   sources: {id: string; label: string; url: string}[];
   credits?: string[];
+  layout?: 'paper' | 'broadcast';
   beats: {scene: string; source: string | null; text: string; props: any; captions?: boolean}[];
 };
 
@@ -43,6 +45,7 @@ const WIPE = 14;
 export const NewsVideo: React.FC<{story: Story; timings: Timings}> = ({story, timings}) => {
   loadFonts();
   const {fps} = useVideoConfig();
+  if (story.layout === 'broadcast') return <BroadcastVideo story={story} timings={timings} scenes={SCENES} />;
   const {slots} = buildTimeline(timings);
   const outroFrom = slots[slots.length - 1].from;
   return (

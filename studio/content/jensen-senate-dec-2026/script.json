@@ -35,7 +35,26 @@
      "name": "jensen",
      "hours": "three"
     }
-   }
+   },
+   "headline": "NVIDIA CEO JENSEN HUANG FACES THE U.S. SENATE",
+   "media": [
+    {
+     "key": "hearing_wide",
+     "alt": [
+      "senate_hearing",
+      "us_capitol"
+     ],
+     "title": "SENATE BANKING COMMITTEE · DEC 3"
+    },
+    {
+     "key": "hearing_jensen_1",
+     "alt": [
+      "jensen_huang"
+     ],
+     "cue": "nvidia",
+     "title": "JENSEN HUANG · NVIDIA CEO"
+    }
+   ]
   },
   {
    "scene": "timeline",
@@ -64,7 +83,22 @@
       "label": "Back as CEO"
      }
     ]
-   }
+   },
+   "headline": "RESIGNED, THEN BACK IN 11 DAYS",
+   "media": [
+    {
+     "key": "jensen_huang_2",
+     "alt": [
+      "jensen_huang"
+     ],
+     "title": "JENSEN HUANG"
+    },
+    {
+     "key": "nvidia_hq",
+     "cue": "eleven",
+     "title": "NVIDIA HQ · SANTA CLARA"
+    }
+   ]
   },
   {
    "scene": "network",
@@ -80,7 +114,33 @@
      "reports": "reports",
      "denies": "rejects"
     }
-   }
+   },
+   "headline": "MEGASPEED PROBE: WERE NVIDIA CHIPS DIVERTED TO CHINA?",
+   "media": [
+    {
+     "key": "singapore_skyline",
+     "title": "SINGAPORE"
+    },
+    {
+     "key": "flag_china",
+     "cue": "china",
+     "title": "CHINA",
+     "fit": "contain",
+     "bg": "#DE2910"
+    },
+    {
+     "key": "jensen_huang",
+     "cue": "relationship",
+     "title": "JENSEN HUANG · NVIDIA CEO"
+    },
+    {
+     "key": "flag_china",
+     "cue": "reports",
+     "title": "CHINA REJECTS THE CLAIM",
+     "fit": "contain",
+     "bg": "#DE2910"
+    }
+   ]
   },
   {
    "scene": "quote",
@@ -92,7 +152,17 @@
     "speaker": "JENSEN HUANG",
     "role": "Nvidia CEO, Senate Banking Committee",
     "quote": "Regretfully, I do believe that computers are being smuggled with our chips in it."
-   }
+   },
+   "headline": "HUANG: CHIPS ARE BEING SMUGGLED",
+   "media": [
+    {
+     "key": "hearing_jensen_1",
+     "alt": [
+      "jensen_huang"
+     ],
+     "title": "HUANG TESTIFIES · DEC 3"
+    }
+   ]
   },
   {
    "scene": "quote",
@@ -110,7 +180,23 @@
       "text": "Nvidia's own review: no evidence Megaspeed diverted chips"
      }
     ]
-   }
+   },
+   "headline": "HUANG DENIES SHARING SECRETS",
+   "media": [
+    {
+     "key": "nvidia_chip",
+     "title": "NVIDIA GPU"
+    },
+    {
+     "key": "hearing_jensen_2",
+     "alt": [
+      "jensen_huang_2",
+      "jensen_huang"
+     ],
+     "cue": "alice",
+     "title": "HUANG TESTIFIES · DEC 3"
+    }
+   ]
   },
   {
    "scene": "senators",
@@ -139,7 +225,33 @@
       "note": "…shortly before some chip sales to China were approved"
      }
     ]
-   }
+   },
+   "headline": "SENATORS FROM BOTH PARTIES PUSH BACK",
+   "media": [
+    {
+     "key": "hearing_wide",
+     "alt": [
+      "senate_hearing"
+     ],
+     "title": "SENATE BANKING COMMITTEE"
+    },
+    {
+     "key": "hearing_scott",
+     "alt": [
+      "tim_scott"
+     ],
+     "cue": "tim",
+     "title": "SEN. TIM SCOTT (R-SC)"
+    },
+    {
+     "key": "hearing_warren",
+     "alt": [
+      "elizabeth_warren"
+     ],
+     "cue": "elizabeth",
+     "title": "SEN. ELIZABETH WARREN (D-MA)"
+    }
+   ]
   },
   {
    "scene": "market",
@@ -150,7 +262,21 @@
     "pct": -1.3,
     "pctCue": "slipped",
     "lossCue": "trillion"
-   }
+   },
+   "headline": "NVIDIA SHARES SLIP; $1 TRILLION+ OFF PEAK",
+   "media": [
+    {
+     "key": "nvidia_logo",
+     "title": "NVIDIA (NASDAQ: NVDA)",
+     "fit": "contain",
+     "bg": "#FFFFFF"
+    },
+    {
+     "key": "nvidia_hq",
+     "cue": "company",
+     "title": "NVIDIA HQ · SANTA CLARA"
+    }
+   ]
   },
   {
    "scene": "checklist",
@@ -172,7 +298,22 @@
       "text": "Technology to track Nvidia chips"
      }
     ]
-   }
+   },
+   "headline": "HUANG PROMISES NEW SAFEGUARDS",
+   "media": [
+    {
+     "key": "nvidia_chip",
+     "title": "NVIDIA GPU"
+    },
+    {
+     "key": "hearing_jensen_2",
+     "alt": [
+      "jensen_huang"
+     ],
+     "cue": "technology",
+     "title": "HUANG TESTIFIES · DEC 3"
+    }
+   ]
   },
   {
    "scene": "next",
@@ -199,7 +340,19 @@
      "text": "Today is just the start.",
      "by": "Sen. Chuck Schumer, Senate Democratic leader"
     }
-   }
+   },
+   "headline": "WHAT COMES NEXT FOR NVIDIA IN WASHINGTON",
+   "media": [
+    {
+     "key": "us_capitol",
+     "title": "U.S. CAPITOL"
+    },
+    {
+     "key": "chuck_schumer",
+     "cue": "chuck",
+     "title": "SEN. CHUCK SCHUMER (D-NY)"
+    }
+   ]
   },
   {
    "scene": "outro",
@@ -214,5 +367,6 @@
    "url": "https://jpvxdjswj8wptvqb.public.blob.vercel-storage.com/clips/com_96224000_20-QizFJowgDBpe0LDDZMHup3yhDNBBew.mp4",
    "note": "Find Any Footage shot 700969 (public domain). Link valid until 2026-12-12."
   }
- ]
+ ],
+ "layout": "broadcast"
 }
