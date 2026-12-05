@@ -18,12 +18,13 @@ export const Checklist: React.FC<SceneProps> = ({dur, words, props}) => {
       <Layer depth={0.6} dur={dur}>
         <PaperPiece seed="pad" color={C.paper} style={{left: 300, top: 260, width: 1320, height: 560, transform: `scale(${pop(f, 0, 30, 14)}) rotate(-1deg)`}} jag={0.6} shadow={1.4}>
           <div style={{position: 'absolute', left: 110, top: 0, bottom: 0, width: 4, background: 'rgba(215,38,46,.45)'}} />
+          <div style={{position: 'absolute', left: 150, top: 34, fontFamily: F.type, fontSize: 34, color: C.red, letterSpacing: 3, opacity: ease(f, 6, 16, 0, 1)}}>{props.title || 'PROMISED TO SENATORS:'}</div>
           {items.map((it, i) => {
             const t = ts[i];
             if (f < t - 3) return null;
             const tick = ease(f, t + 4, t + 14, 0, 1);
             return (
-              <div key={i} style={{position: 'absolute', left: 150, top: 70 + i * 160, display: 'flex', alignItems: 'center', gap: 34, opacity: ease(f, t - 3, t + 4, 0, 1), transform: `translateX(${ease(f, t - 3, t + 8, 60, 0)}px)`}}>
+              <div key={i} style={{position: 'absolute', left: 150, top: 110 + i * 145, display: 'flex', alignItems: 'center', gap: 34, opacity: ease(f, t - 3, t + 4, 0, 1), transform: `translateX(${ease(f, t - 3, t + 8, 60, 0)}px)`}}>
                 <svg width="84" height="84" viewBox="0 0 84 84">
                   <rect x="4" y="4" width="76" height="76" rx="6" fill={C.white} stroke={C.navy} strokeWidth="6" />
                   <path d="M18 44 L36 62 L68 20" fill="none" stroke={C.green} strokeWidth="11" strokeLinecap="round" strokeLinejoin="round" strokeDasharray="90" strokeDashoffset={90 * (1 - tick)} />

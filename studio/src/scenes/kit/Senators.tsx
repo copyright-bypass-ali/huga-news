@@ -45,7 +45,7 @@ const Body: React.FC<{p: Panel; words: SceneProps['words']; at: number}> = ({p, 
 export const Senators: React.FC<SceneProps> = ({dur, words, props}) => {
   const f = useCurrentFrame();
   const panels = props.panels as Panel[];
-  const ts = panels.map((p, i) => cueFrame(words, p.cue, 10 + i * 120));
+  const ts = panels.map((p, i) => (i === 0 ? 8 : cueFrame(words, p.cue, 10 + i * 120)));
   return (
     <Camera dur={dur} to={1.05} drift={10}>
       <PaperBackdrop tone="navy" />
