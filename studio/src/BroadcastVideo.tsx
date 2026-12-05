@@ -40,7 +40,20 @@ export const BroadcastVideo: React.FC<{story: Story; timings: Timings; scenes: R
   const {slots} = buildTimeline(timings);
   const outro = slots[slots.length - 1];
   if (!media) return null;
-  const credits = [...(story.credits || []), ...Object.values(media).map((m) => `${m.title || m.key}: ${[m.author, m.license].filter(Boolean).join(', ')}`)];
+  // one credit line per author + licence (clips cut from the same hearing collapse into one line)
+  const groups = new Map<string, Set<string>>();
+  Object.values(media).forEach((m) => {
+    if (/Senate Committee on Banking|Senate Banking/i.test(m.author || '')) return;
+    const k = [m.author || 'Wikimedia Commons', m.license].filter(Boolean).join(', ');
+    if (!groups.has(k)) groups.set(k, new Set());
+    groups.get(k)!.add((m.title || m.key).replace(/\.(jpe?g|png|svg|webm|mp4)$/i, '').slice(0, 40));
+  });
+  const hasHearing = Object.values(media).some((m) => /Senate Committee on Banking|Senate Banking/i.test(m.author || ''));
+  const credits = [
+    ...(story.credits || []),
+    ...(hasHearing ? ['Hearing video: U.S. Senate Banking Committee, Dec 3 2026, via Wikimedia Commons (public domain)'] : []),
+    ...[...groups].map(([k, t]) => `${[...t].join(', ')}: ${k}`),
+  ];
   const getUrl = (k: string) => (media[k] ? staticFile(`${story.id}/media/${media[k].file}`) : null);
   return (
     <MediaCtx.Provider value={getUrl}>
