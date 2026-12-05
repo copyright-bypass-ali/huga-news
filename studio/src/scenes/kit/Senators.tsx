@@ -53,13 +53,15 @@ export const Senators: React.FC<SceneProps> = ({dur, words, props}) => {
       <Layer depth={0.7} dur={dur}>
         {panels.map((p, i) => {
           const t = ts[i];
-          if (f < t - 4) return null;
+          const early = i > 0 && f < t - 4; // later panels wait, faded, so both sides are on screen from the start
+          if (early && f < 14) return null;
           const next = ts[i + 1];
           const back = next ? ease(f, next - 6, next + 6, 0, 1) : 0;
-          const s = pop(f, t - 4) * (1 - back * 0.1);
+          const s = (early ? pop(f, 14) * 0.94 : i > 0 ? 0.94 + 0.06 * pop(f, t - 4) : pop(f, t - 4)) * (1 - back * 0.1);
+          const fade = early ? 0.4 : i > 0 ? 0.4 + 0.6 * ease(f, t - 4, t + 4, 0, 1) : 1;
           const col = p.color === 'red' ? C.red : '#2A55A8';
           return (
-            <div key={i} style={{position: 'absolute', left: 110 + i * 870, top: 300, width: 830, transform: `scale(${s}) rotate(${i ? 1.5 : -1.5}deg)`, opacity: 1 - back * 0.55, transformOrigin: '50% 0'}}>
+            <div key={i} style={{position: 'absolute', left: 110 + i * 870, top: 300, width: 830, transform: `scale(${s}) rotate(${i ? 1.5 : -1.5}deg)`, opacity: fade * (1 - back * 0.55), transformOrigin: '50% 0'}}>
               <PaperPiece seed={'sen' + i} color={C.paper} style={{position: 'relative', minHeight: 560}} jag={0.7} shadow={1.4}>
                 <div style={{height: 16, background: col}} />
                 <div style={{padding: '24px 40px 30px'}}>
@@ -70,7 +72,7 @@ export const Senators: React.FC<SceneProps> = ({dur, words, props}) => {
                       <div style={{fontFamily: F.body, fontWeight: 800, fontSize: 28, color: col, marginTop: 6}}>{p.tag}</div>
                     </div>
                   </div>
-                  <Body p={p} words={words} at={t} />
+                  {!early && <Body p={p} words={words} at={t} />}
                 </div>
               </PaperPiece>
             </div>
