@@ -11,7 +11,7 @@ on:
       provider:
         description: Voice provider
         type: choice
-        options: [auto, replicavox, cartesia, deepgram, fish, openai, google, kokoro]
+        options: [auto, replicavox, cartesia, deepgram, pyai, fish, openai, google, kokoro]
         default: auto
       voice:
         description: Voice name (blank = default, e.g. en-US-Chirp3-HD-Charon)
@@ -58,6 +58,7 @@ jobs:
           REPLICAVOX_API_KEY: ${{ secrets.REPLICAVOX_API_KEY }}
           CARTESIA_API_KEY: ${{ secrets.CARTESIA_API_KEY }}
           DEEPGRAM_API_KEY: ${{ secrets.DEEPGRAM_API_KEY }}
+          PYAI_API_KEY: ${{ secrets.PYAI_API_KEY }}
           KOKORO_MODEL: models/kokoro-v1.0.onnx
           KOKORO_VOICES: models/voices-v1.0.bin
           STORY: ${{ inputs.story }}
