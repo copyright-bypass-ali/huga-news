@@ -1,9 +1,9 @@
 """Generate narration for a story, one WAV per beat, plus word timings.
 
 Usage:
-  python scripts/tts.py content/<id>/script.json [--provider auto|replicavox|cartesia|fish|openai|google|kokoro] [--voice ID]
+  python scripts/tts.py content/<id>/script.json [--provider auto|replicavox|cartesia|deepgram|fish|openai|google|kokoro] [--voice ID]
 
-auto (default) tries providers in TTS_ORDER (default replicavox,cartesia,fish,openai,google,kokoro),
+auto (default) tries providers in TTS_ORDER (default replicavox,cartesia,deepgram,fish,openai,google,kokoro),
 skipping any without a key, and uses the first that voices every beat. Per-provider voices:
 REPLICAVOX_VOICE, CARTESIA_VOICE (name or id), FISH_VOICE, OPENAI_VOICE, GOOGLE_VOICE, KOKORO_VOICE.
 
@@ -200,15 +200,35 @@ def load_env():
                 os.environ.setdefault(k.strip(), v.strip().strip('"'))
 
 
+def deepgram_beats(beats, outdir, voice):
+    """Deepgram Aura-2. Needs DEEPGRAM_API_KEY ($200 free credit for new accounts, ~$0.03 per 1K chars)."""
+    import urllib.request, urllib.parse
+    key = os.environ.get("DEEPGRAM_API_KEY")
+    if not key:
+        sys.exit("DEEPGRAM_API_KEY is not set")
+    q = urllib.parse.urlencode({"model": voice or "aura-2-orpheus-en", "encoding": "linear16",
+                                "container": "wav", "sample_rate": 24000})
+    res = []
+    for i, b in enumerate(beats):
+        req = urllib.request.Request(f"https://api.deepgram.com/v1/speak?{q}", data=json.dumps({"text": b["text"]}).encode(),
+                                     headers={"Authorization": f"Token {key}", "Content-Type": "application/json",
+                                              "User-Agent": "huga-studio/1.0"})
+        p = outdir / f"beat_{i}.wav"
+        p.write_bytes(urllib.request.urlopen(req, timeout=180).read())
+        res.append((p, None))
+    return res
+
+
 PROVIDERS = {
     "replicavox": (lambda bt, o, v: replicavox_beats(bt, o, v), "REPLICAVOX_API_KEY", None),
     "cartesia": (lambda bt, o, v: cartesia_beats(bt, o, v), "CARTESIA_API_KEY", None),
+    "deepgram": (lambda bt, o, v: deepgram_beats(bt, o, v), "DEEPGRAM_API_KEY", "aura-2-orpheus-en"),
     "fish": (lambda bt, o, v: fish_beats(bt, o, v), "FISH_API_KEY", None),
     "openai": (lambda bt, o, v: openai_beats(bt, o, v), "OPENAI_API_KEY", "ash"),
     "google": (lambda bt, o, v: google_beats(bt, o, v), "GOOGLE_TTS_API_KEY", None),
     "kokoro": (lambda bt, o, v: kokoro_beats(bt, o, v), None, "am_michael"),
 }
-DEFAULT_ORDER = "replicavox,cartesia,fish,openai,google,kokoro"
+DEFAULT_ORDER = "replicavox,cartesia,deepgram,fish,openai,google,kokoro"
 
 
 def run_auto(beats, outdir):

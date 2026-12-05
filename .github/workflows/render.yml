@@ -11,8 +11,8 @@ on:
       provider:
         description: Voice provider
         type: choice
-        options: [google, kokoro, fish, openai]
-        default: google
+        options: [auto, replicavox, cartesia, deepgram, fish, openai, google, kokoro]
+        default: auto
       voice:
         description: Voice name (blank = default, e.g. en-US-Chirp3-HD-Charon)
         default: ''
@@ -44,7 +44,7 @@ jobs:
           npx remotion browser ensure
           pip install -q soundfile kokoro-onnx
       - name: Kokoro model files
-        if: inputs.provider == 'kokoro'
+        if: inputs.provider == 'kokoro' || inputs.provider == 'auto'
         run: |
           mkdir -p models
           curl -sSfL -o models/kokoro-v1.0.onnx https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.onnx
@@ -55,6 +55,11 @@ jobs:
           FISH_API_KEY: ${{ secrets.FISH_API_KEY }}
           FISH_MODEL: ${{ inputs.fish_model }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          REPLICAVOX_API_KEY: ${{ secrets.REPLICAVOX_API_KEY }}
+          CARTESIA_API_KEY: ${{ secrets.CARTESIA_API_KEY }}
+          DEEPGRAM_API_KEY: ${{ secrets.DEEPGRAM_API_KEY }}
+          KOKORO_MODEL: models/kokoro-v1.0.onnx
+          KOKORO_VOICES: models/voices-v1.0.bin
           STORY: ${{ inputs.story }}
           PROVIDER: ${{ inputs.provider }}
           VOICE: ${{ inputs.voice }}
