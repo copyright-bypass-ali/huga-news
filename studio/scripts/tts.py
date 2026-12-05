@@ -1,10 +1,11 @@
 """Generate narration for a story, one WAV per beat, plus word timings.
 
 Usage:
-  python scripts/tts.py content/<id>/script.json --provider openai|kokoro|fish [--voice ID]
+  python scripts/tts.py content/<id>/script.json --provider openai|kokoro|fish|google [--voice ID]
 
 Writes public/<id>/beat_<n>.wav and src/generated/<id>.json (durations + word times).
-OpenAI needs OPENAI_API_KEY, Fish needs FISH_API_KEY. Never commit keys.
+OpenAI needs OPENAI_API_KEY, Fish needs FISH_API_KEY, Google needs GOOGLE_TTS_API_KEY.
+Keys come from the environment or studio/.env (git-ignored). Never commit keys.
 """
 import argparse, json, os, re, subprocess, sys, wave
 from pathlib import Path
@@ -95,18 +96,52 @@ def fish_beats(beats, outdir, voice):
     return res
 
 
+def google_beats(beats, outdir, voice):
+    """Google Cloud Text-to-Speech (Chirp 3 HD voices). Needs GOOGLE_TTS_API_KEY."""
+    import base64, urllib.request
+    key = os.environ.get("GOOGLE_TTS_API_KEY")
+    if not key:
+        sys.exit("GOOGLE_TTS_API_KEY is not set")
+    voice = voice or "en-US-Chirp3-HD-Charon"
+    res = []
+    for i, b in enumerate(beats):
+        body = json.dumps({"input": {"text": b["text"]},
+                           "voice": {"languageCode": "-".join(voice.split("-")[:2]), "name": voice},
+                           "audioConfig": {"audioEncoding": "LINEAR16", "sampleRateHertz": 24000}}).encode()
+        req = urllib.request.Request("https://texttospeech.googleapis.com/v1/text:synthesize", data=body,
+                                     headers={"Content-Type": "application/json", "X-Goog-Api-Key": key})
+        audio = base64.b64decode(json.loads(urllib.request.urlopen(req, timeout=120).read())["audioContent"])
+        p = outdir / f"beat_{i}.wav"
+        p.write_bytes(audio)
+        res.append((p, None))
+    return res
+
+
+def load_env():
+    """Read KEY=VALUE lines from studio/.env (never committed) into the environment."""
+    f = ROOT / ".env"
+    if f.exists():
+        for line in f.read_text().splitlines():
+            if "=" in line and not line.lstrip().startswith("#"):
+                k, v = line.split("=", 1)
+                os.environ.setdefault(k.strip(), v.strip().strip('"'))
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("script")
-    ap.add_argument("--provider", default="openai", choices=["openai", "kokoro", "fish"])
+    ap.add_argument("--provider", default="openai", choices=["openai", "kokoro", "fish", "google"])
     ap.add_argument("--voice", default=None)
     a = ap.parse_args()
+    load_env()
     story = json.loads(Path(a.script).read_text())
     sid = story["id"]
     outdir = ROOT / "public" / sid
     outdir.mkdir(parents=True, exist_ok=True)
     if a.provider == "kokoro":
         res = kokoro_beats(story["beats"], outdir, a.voice or "am_michael")
+    elif a.provider == "google":
+        res = google_beats(story["beats"], outdir, a.voice)
     elif a.provider == "fish":
         res = fish_beats(story["beats"], outdir, a.voice)
     else:

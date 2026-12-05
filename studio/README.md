@@ -26,6 +26,14 @@ Kokoro model files: `kokoro-v1.0.onnx` and `voices-v1.0.bin` from the
 
 On machines without Remotion's Chrome download, set `REMOTION_CHROME=/path/to/chrome`.
 
+## Render in the cloud with your keys (GitHub Actions)
+Keys live only in GitHub repo Secrets: Settings → Secrets and variables → Actions → New repository secret
+(`GOOGLE_TTS_API_KEY`, optionally `FISH_API_KEY`, `OPENAI_API_KEY`). Then Actions → "Render news video" →
+Run workflow → pick story and provider. The MP4 appears under the run's Artifacts. Nobody, including
+Claude, sees the key: GitHub masks it in logs.
+
+For local runs copy `.env.example` to `.env` and fill it in (`.env` is git-ignored).
+
 ## Rules
 - Scripts cite real, reputable sources; the source chip shows on every beat.
 - No fabricated quotes. No synthetic faces or cloned voices of real people.
