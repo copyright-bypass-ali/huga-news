@@ -3,7 +3,7 @@
 Usage:
   python scripts/tts.py content/<id>/script.json [--provider auto|replicavox|cartesia|deepgram|pyai|fish|openai|google|kokoro] [--voice ID]
 
-auto (default) tries providers in TTS_ORDER (default replicavox,cartesia,deepgram,pyai,fish,openai,google,kokoro),
+auto (default) tries providers in TTS_ORDER (default replicavox,cartesia,deepgram,pyai,inworld,fish,openai,google,kokoro),
 skipping any without a key, and uses the first that voices every beat. Per-provider voices:
 REPLICAVOX_VOICE, CARTESIA_VOICE (name or id), FISH_VOICE, OPENAI_VOICE, GOOGLE_VOICE, KOKORO_VOICE.
 
@@ -236,17 +236,35 @@ def pyai_beats(beats, outdir, voice):
     return res
 
 
+def inworld_beats(beats, outdir, voice):
+    """Inworld TTS. Needs INWORLD_API_KEY (the Base64 key from the Inworld Portal, sent as-is with Basic auth)."""
+    import base64
+    key = os.environ.get("INWORLD_API_KEY")
+    if not key:
+        sys.exit("INWORLD_API_KEY is not set")
+    res = []
+    for i, b in enumerate(beats):
+        data = json.loads(_http("https://api.inworld.ai/tts/v1/voice", key, extra={"Authorization": f"Basic {key}"}, body={
+            "text": b["text"], "voiceId": voice or "Dennis", "modelId": os.environ.get("INWORLD_MODEL", "inworld-tts-2"),
+            "audioConfig": {"audioEncoding": "LINEAR16", "sampleRateHertz": 24000}, "applyTextNormalization": "ON"}))
+        p = outdir / f"beat_{i}.wav"
+        p.write_bytes(base64.b64decode(data["audioContent"]))
+        res.append((p, None))
+    return res
+
+
 PROVIDERS = {
     "replicavox": (lambda bt, o, v: replicavox_beats(bt, o, v), "REPLICAVOX_API_KEY", None),
     "cartesia": (lambda bt, o, v: cartesia_beats(bt, o, v), "CARTESIA_API_KEY", None),
     "deepgram": (lambda bt, o, v: deepgram_beats(bt, o, v), "DEEPGRAM_API_KEY", "aura-2-orpheus-en"),
     "pyai": (lambda bt, o, v: pyai_beats(bt, o, v), "PYAI_API_KEY", "stock_dorit_en_us"),
+    "inworld": (lambda bt, o, v: inworld_beats(bt, o, v), "INWORLD_API_KEY", "Dennis"),
     "fish": (lambda bt, o, v: fish_beats(bt, o, v), "FISH_API_KEY", None),
     "openai": (lambda bt, o, v: openai_beats(bt, o, v), "OPENAI_API_KEY", "ash"),
     "google": (lambda bt, o, v: google_beats(bt, o, v), "GOOGLE_TTS_API_KEY", None),
     "kokoro": (lambda bt, o, v: kokoro_beats(bt, o, v), None, "am_michael"),
 }
-DEFAULT_ORDER = "replicavox,cartesia,deepgram,pyai,fish,openai,google,kokoro"
+DEFAULT_ORDER = "replicavox,cartesia,deepgram,pyai,inworld,fish,openai,google,kokoro"
 
 
 def normalise(res, beats):
